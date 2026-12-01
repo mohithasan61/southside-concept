@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2" viewBox="0 0 258.07 210.19">
+  <defs>
+    <style>
+      .cls-1 {
+        opacity: .25;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #f2f2f2;
+      }
+    </style>
+  </defs>
+  <g id="ChatBot_Popup">
+    <g id="Popup_BackgroundCard">
+      <g>
+        <path class="cls-2" d="M224.19,0H33.88C15.17,0,0,13.37,0,29.86v59.78c0-16.53,13.4-29.93,29.93-29.93h198.22c16.53,0,29.93,13.4,29.93,29.93V29.86h0c0-16.49-15.17-29.86-33.88-29.86Z"/>
+        <rect class="cls-1" x="0" y="59.72" width="258.07" height="150.47" rx="29.82" ry="29.82"/>
+      </g>
+    </g>
+  </g>
+</svg>
