@@ -1,0 +1,3779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Southside Dental Care — Edinburgh | Prevention, Cosmetic &amp; Gentle Dentistry</title>
+  <meta name="description" content="Southside Dental Care in Edinburgh (125 Mayfield Road). Digital dentistry, Enlighten teeth whitening, implants, straightening, composite bonding, direct access hygiene &amp; conscious sedation." />
+  <link rel="icon" type="image/png" href="images/home/cropped-fav-192x192.png" />
+  <meta name="robots" content="noindex, nofollow">
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & TYPOGRAPHY
+       ========================================================================= */
+    :root {
+      --pink-studio: #F7DCE0;
+      --pink-glow: #FFF4F6;
+      --pink-edge: #EFC6CD;
+      --pink-soft: #FDF5F7;
+      --brand-magenta: #D90D77;
+      --brand-magenta-dark: #B50862;
+      --brand-magenta-soft: rgba(217, 13, 119, 0.08);
+      --ink: #2B2627;
+      --ink-soft: #5A5153;
+      --ink-muted: #7C7174;
+      --surface: #FFFFFF;
+      --surface-warm: #FAF6F7;
+      --border-hairline: rgba(43, 38, 39, 0.1);
+      --shadow-soft: 0 18px 48px rgba(43, 38, 39, 0.07);
+      --shadow-card: 0 10px 30px rgba(43, 38, 39, 0.055);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-sans: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1200px;
+    }
+
+    .referral-fields[hidden] {
+      display: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--surface);
+      line-height: 1.6;
+      overflow-x: clip; /* Preserves position: sticky while preventing horizontal scroll */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       2. FLOATING NAVIGATION BAR
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 14px clamp(16px, 4vw, 40px);
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 24px rgba(43, 38, 39, 0.06);
+      padding: 10px clamp(16px, 4vw, 40px);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: clamp(28px, 3.2vw, 36px);
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2vw, 28px);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0.84;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--brand-magenta);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-phone {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0.85;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--brand-magenta);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.22s var(--ease-out), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--brand-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(217, 13, 119, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-magenta-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(217, 13, 119, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(43, 38, 39, 0.2);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: #FFFFFF;
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(43, 38, 39, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(255, 248, 250, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 88px 28px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-drawer.is-open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-drawer-links a {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links,
+      .header-phone {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-actions .btn-primary {
+        padding: 9px 15px;
+        font-size: 13px;
+      }
+    }
+
+    /* =========================================================================
+       3. SCROLL-DRIVEN 3D TOOTH HERO STORY (600vh sticky stage)
+       ========================================================================= */
+    .scroll-story {
+      position: relative;
+      height: 680vh;
+      background: #8F737A;
+    }
+
+    .story-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 44%, #B59AA0 0%, #947981 34%, #786169 72%, #645159 100%);
+      user-select: none;
+    }
+
+    .scroll-story.apple-cursor-active,
+    .scroll-story.apple-cursor-active * {
+      cursor: none !important;
+    }
+
+    /* Soft transition fade at bottom of story into main content */
+    .story-bottom-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #FFFFFF);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .stage {
+      position: relative;
+      width: min(96vw, calc(92dvh * (1100 / 680)));
+      aspect-ratio: 1100 / 680;
+      z-index: 1;
+    }
+
+    @media (max-width: 767px) {
+      .stage {
+        width: min(96vw, calc(90dvh * (460 / 760)));
+        aspect-ratio: 460 / 760;
+      }
+    }
+
+    #scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .callout-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .callout-label {
+      position: absolute;
+      max-width: clamp(160px, 24vw, 290px);
+      font-size: clamp(15px, 1.9vw, 23px);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.38s var(--ease-out);
+      text-shadow: 0 2px 14px rgba(43, 30, 34, 0.55);
+    }
+
+    .callout-label.align-right { text-align: right; }
+    .callout-label.align-left { text-align: left; }
+    .callout-label.align-center { text-align: center; }
+
+    .callout-label.is-visible { opacity: 1; }
+
+    .callout-label.is-intro {
+      font-size: clamp(18px, 2.3vw, 28px);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .callout-step-tag {
+      display: block;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFE3ED;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 767px) {
+      .callout-label {
+        max-width: 78vw;
+        font-size: clamp(16px, 4.4vw, 20px);
+      }
+      .callout-label.is-intro {
+        font-size: clamp(18px, 5vw, 23px);
+      }
+    }
+
+    .arrow-group {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .arrow-group.is-visible { opacity: 1; }
+
+    .arrow-shaft, .arrow-head {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .arrow-head {
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .arrow-group.head-visible .arrow-head { opacity: 1; }
+
+    /* Ending lockup inside sticky stage */
+    .ending-reveal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translateX(-50%);
+      width: min(92%, 680px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .ending-reveal.is-interactive {
+      pointer-events: auto;
+    }
+
+    .ending-headline {
+      font-size: clamp(24px, 3.4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    }
+
+    .ending-subline {
+      margin-top: 8px;
+      font-size: clamp(18px, 2.3vw, 27px);
+      font-weight: 500;
+      color: var(--ink-soft);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.55s var(--ease-out) 0.1s, transform 0.55s var(--ease-out) 0.1s;
+    }
+
+    .ending-brand {
+      margin-top: clamp(14px, 2.2vh, 22px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+      transition: opacity 0.6s var(--ease-out) 0.18s, transform 0.6s var(--ease-out) 0.18s;
+    }
+
+    .ending-brand img {
+      height: clamp(56px, 7.5vw, 84px);
+      width: auto;
+    }
+
+    .ending-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .ending-headline.is-visible,
+    .ending-subline.is-visible,
+    .ending-brand.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Interactive Step Progress Rail */
+    .story-progress-rail {
+      position: fixed;
+      right: clamp(12px, 2vw, 24px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(43, 38, 39, 0.08);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .story-progress-rail.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(12px, -50%);
+    }
+
+    .rail-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(43, 38, 39, 0.25);
+      transition: transform 0.25s ease, background-color 0.25s ease, height 0.25s ease;
+      padding: 0;
+    }
+
+    .rail-dot:hover {
+      background: rgba(217, 13, 119, 0.65);
+      transform: scale(1.2);
+    }
+
+    .rail-dot.is-active {
+      background: var(--brand-magenta);
+      height: 22px;
+      border-radius: 99px;
+    }
+
+    @media (max-width: 767px) {
+      .story-progress-rail {
+        right: 8px;
+        padding: 8px 5px;
+        gap: 6px;
+      }
+      .rail-dot {
+        width: 7px;
+        height: 7px;
+      }
+      .rail-dot.is-active {
+        height: 16px;
+      }
+    }
+
+    /* =========================================================================
+       4. SHARED SECTION LAYOUT & REVEAL ANIMATIONS
+       ========================================================================= */
+    .section {
+      padding: clamp(64px, 9vw, 112px) clamp(18px, 4vw, 40px);
+    }
+
+    .section-soft {
+      background: var(--pink-soft);
+    }
+
+    .section-warm {
+      background: var(--surface-warm);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-magenta);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      margin-top: 14px;
+      font-size: clamp(16px, 1.5vw, 18.5px);
+      color: var(--ink-soft);
+      max-width: 66ch;
+      line-height: 1.65;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       5. PHILOSOPHY / ABOUT SECTION
+       ========================================================================= */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote-callout {
+      margin: 24px 0;
+      padding: 20px 24px;
+      border-left: 3px solid var(--brand-magenta);
+      background: var(--pink-soft);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: clamp(16px, 1.5vw, 18px);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .promises-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .promises-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .promise-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-warm);
+      border: 1px solid var(--border-hairline);
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .promise-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-magenta-soft);
+      color: var(--brand-magenta);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .photo-collage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .photo-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: var(--pink-soft);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-card.tall {
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+    }
+
+    .photo-card.square {
+      aspect-ratio: 4 / 3;
+    }
+
+    .stat-strip {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 767px) {
+      .stat-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-box {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-num {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--brand-magenta);
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       6. TREATMENTS GRID + ENLIGHTEN SPOTLIGHT
+       ========================================================================= */
+    .treatments-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn.is-active,
+    .filter-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .treatments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .treatments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .treatments-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .treatment-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out);
+    }
+
+    .treatment-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .treatment-card.is-hidden {
+      display: none;
+    }
+
+    .treatment-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--pink-soft);
+    }
+
+    .treatment-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .treatment-card:hover .treatment-thumb img {
+      transform: scale(1.06);
+    }
+
+    .treatment-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .treatment-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brand-magenta);
+      margin-bottom: 6px;
+    }
+
+    .treatment-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .treatment-desc {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+
+    .treatment-link {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .treatment-link:hover {
+      color: var(--brand-magenta);
+      gap: 10px;
+    }
+
+    /* Enlighten Whitening Spotlight + Accordion */
+    .enlighten-spotlight {
+      margin-top: 48px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 44px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .enlighten-spotlight {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .price-badges {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .price-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface-warm);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 15px 18px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .faq-plus {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--brand-magenta);
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease-out);
+    }
+
+    .faq-answer-inner {
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .whitening-feature {
+      margin-top: 24px;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .whitening-feature img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+    }
+
+    .comparison-gallery {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .comparison-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .comparison-image {
+      --comparison-position: 50%;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--pink-soft);
+    }
+
+    .comparison-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .comparison-image .comparison-after {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 var(--comparison-position));
+    }
+
+    .comparison-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--comparison-position);
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .comparison-label {
+      position: absolute;
+      top: 10px;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(43, 38, 39, 0.72);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .comparison-label.before { left: 10px; }
+    .comparison-label.after { right: 10px; }
+
+    .comparison-slider {
+      display: block;
+      width: calc(100% - 28px);
+      margin: 10px 14px 0;
+      accent-color: var(--brand-magenta);
+    }
+
+    .comparison-caption {
+      padding: 0 14px 13px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .comparison-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .comparison-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       7. DIGITAL DENTISTRY + NHS & MEMBERSHIP CARE
+       ========================================================================= */
+    .care-cards {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .care-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .care-card {
+      padding: clamp(24px, 3vw, 34px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    .care-card.is-accent {
+      background: linear-gradient(145deg, #FFF7F9 0%, #FFFFFF 100%);
+      border-color: rgba(217, 13, 119, 0.18);
+    }
+
+    .care-list {
+      margin-top: 16px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .care-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .care-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-magenta);
+    }
+
+    /* =========================================================================
+       8. CLINICIANS & SUPPORT TEAM
+       ========================================================================= */
+    .team-showcase {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .team-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-hero-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .team-hero-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .team-hero-caption {
+      padding: 16px 20px;
+      background: #FFFFFF;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .roster-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .roster-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .roster-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .avatar-initials {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--pink-studio);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .roster-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .roster-role {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       9. PATIENT STORIES SLIDER (DATA-DRIVEN & TOUCH-FRIENDLY)
+       ========================================================================= */
+    .stories-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slider-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(43, 38, 39, 0.16);
+      background: #FFFFFF;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slider-btn:hover:not(:disabled) {
+      background: var(--brand-magenta);
+      border-color: var(--brand-magenta);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .slider-btn:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    .stories-viewport {
+      margin-top: 32px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .stories-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .stories-track {
+      --slides-per-view: 3;
+      --slide-gap: 18px;
+      display: flex;
+      gap: var(--slide-gap);
+      transition: transform 0.55s var(--ease-out);
+      will-change: transform;
+    }
+
+    .stories-track.no-transition {
+      transition: none;
+    }
+
+    @media (max-width: 960px) {
+      .stories-track {
+        --slides-per-view: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stories-track {
+        --slides-per-view: 1;
+      }
+    }
+
+    .quote-card {
+      flex: 0 0 calc((100% - (var(--slides-per-view) - 1) * var(--slide-gap)) / var(--slides-per-view));
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      user-select: none;
+    }
+
+    .quote-stars {
+      color: var(--brand-magenta);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .quote-text {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .quote-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .quote-author {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .quote-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand-magenta);
+      background: var(--brand-magenta-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .stories-dots {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stories-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 0;
+      background: rgba(43, 38, 39, 0.22);
+      transition: width 0.3s var(--ease-out), background-color 0.25s ease;
+    }
+
+    .stories-dot.is-active {
+      width: 26px;
+      background: var(--brand-magenta);
+    }
+
+    /* =========================================================================
+       10. CONTACT, ACCESSIBILITY & FOOTER
+       ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(28px, 5vw, 56px);
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-cards {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-warm);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .info-card p, .info-card a {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .info-card a:hover {
+      color: var(--brand-magenta);
+    }
+
+    .contact-form {
+      padding: clamp(24px, 3.5vw, 36px);
+      border-radius: var(--radius-lg);
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]),
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(43, 38, 39, 0.16);
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: var(--surface-warm);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]):focus,
+    .field textarea:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--brand-magenta);
+      background: #FFFFFF;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .checkbox-row input {
+      accent-color: var(--brand-magenta);
+      flex: 0 0 auto;
+    }
+
+    .form-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+    }
+
+    .form-tab {
+      flex: 1;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .form-tab[aria-selected="true"] {
+      background: #FFFFFF;
+      color: var(--brand-magenta-dark);
+      box-shadow: var(--shadow-card);
+    }
+
+    .referral-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .service-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .service-options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .service-options input {
+      margin-top: 3px;
+      accent-color: var(--brand-magenta);
+      flex: 0 0 auto;
+    }
+
+    .field .service-options label {
+      display: flex;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .map-panel {
+      margin-top: 38px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .map-panel iframe {
+      display: block;
+      width: 100%;
+      height: 380px;
+      border: 0;
+    }
+
+    .form-status {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #EFFBF5;
+      color: #165B3A;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .site-footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 56px clamp(18px, 4vw, 40px) 32px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.85fr 0.85fr 1.3fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 767px) {
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-logo {
+      height: 54px;
+      width: auto;
+      margin-bottom: 14px;
+      filter: brightness(1.08);
+    }
+
+    .footer-heading {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: #F7DCE0;
+    }
+
+    .footer-why {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13.5px;
+    }
+
+    .footer-why .btn {
+      margin-top: 15px;
+    }
+
+    .video-modal {
+      width: min(92vw, 960px);
+      max-width: none;
+      padding: 0;
+      margin: auto;
+      overflow: visible;
+      border: 0;
+      border-radius: var(--radius-lg);
+      background: #111111;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-modal::backdrop {
+      background: rgba(25, 18, 20, 0.82);
+      backdrop-filter: blur(5px);
+    }
+
+    .video-modal video {
+      display: block;
+      width: 100%;
+      max-height: 82vh;
+      border-radius: var(--radius-lg);
+    }
+
+    .video-modal-close {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      z-index: 1;
+      width: 42px;
+      height: 42px;
+      border: 2px solid #FFFFFF;
+      border-radius: 50%;
+      background: var(--brand-magenta);
+      color: #FFFFFF;
+      font-size: 26px;
+      line-height: 1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-bottom {
+      max-width: var(--max-w);
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       STICKY HEADER
+       ========================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" aria-label="Southside Dental Care Home">
+        <img src="images/home/sidelogo.png" alt="Southside Dental Care" class="brand-logo-img" />
+      </a>
+
+      <ul class="nav-links" aria-label="Primary navigation">
+        <li><a href="#philosophy">Our Philosophy</a></li>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#digital-care">NHS &amp; Private</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="germ_chomp.html">Germ Chomp</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="tel:01316675656" class="header-phone">0131 667 5656</a>
+        <a href="https://uk.dentalhub.online/soe/new/Southside%20Dental%20Care?pid=UKSOI01" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book Now</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <ul class="mobile-drawer-links">
+      <li><a href="#top">Interactive Tooth Tour</a></li>
+      <li><a href="#philosophy">Our Philosophy</a></li>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#digital-care">NHS &amp; Private Care</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#stories">Patient Stories</a></li>
+      <li><a href="#contact">Contact &amp; Location</a></li>
+      <li><a href="germ_chomp.html">Germ Chomp</a></li>
+    </ul>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <a href="tel:01316675656" class="btn btn-outline">Call 0131 667 5656</a>
+      <a href="https://uk.dentalhub.online/soe/new/Southside%20Dental%20Care?pid=UKSOI01" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book Online</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       SCROLL-DRIVEN 3D TOOTH TRANSFORMATION HERO
+       Scrolling smoothly plays each clinical beat one by one.
+       ========================================================================= -->
+  <section class="scroll-story" id="top" aria-label="Interactive scroll transformation">
+    <div class="story-sticky">
+      <div class="stage" id="stage">
+        <svg id="scene-svg" viewBox="0 0 1100 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scroll-driven 3D tooth transformation">
+          <defs>
+            <radialGradient id="floor-shadow-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#B97B86" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#D39AA4" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#F7DCE0" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="sedation-aura-grad" cx="50%" cy="48%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+              <stop offset="42%" stop-color="#CBE7FF" stop-opacity="0.62" />
+              <stop offset="72%" stop-color="#A9D7FF" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#A9D7FF" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="crown-base-grad" x1="12%" y1="8%" x2="88%" y2="92%">
+              <stop id="crown-stop-0" offset="0%" stop-color="#F7F1E8" />
+              <stop id="crown-stop-1" offset="38%" stop-color="#EAE0D1" />
+              <stop id="crown-stop-2" offset="74%" stop-color="#D7C8B5" />
+              <stop id="crown-stop-3" offset="100%" stop-color="#C9B6A8" />
+            </linearGradient>
+
+            <radialGradient id="occlusal-grad" cx="42%" cy="34%" r="65%">
+              <stop id="occlusal-stop-0" offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+              <stop id="occlusal-stop-1" offset="60%" stop-color="#EAE1D5" stop-opacity="0.55" />
+              <stop id="occlusal-stop-2" offset="100%" stop-color="#CEBEAE" stop-opacity="0.2" />
+            </radialGradient>
+
+            <linearGradient id="pink-bounce-grad" x1="50%" y1="55%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#F7DCE0" stop-opacity="0" />
+              <stop offset="100%" stop-color="#F4C7CF" stop-opacity="0.45" />
+            </linearGradient>
+
+            <linearGradient id="specular-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+              <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="root-front-grad" x1="15%" y1="0%" x2="90%" y2="95%">
+              <stop id="root-f-0" offset="0%" stop-color="#EFE7DC" />
+              <stop id="root-f-1" offset="55%" stop-color="#D9CBB9" />
+              <stop id="root-f-2" offset="100%" stop-color="#C4B1A1" />
+            </linearGradient>
+
+            <linearGradient id="root-back-grad" x1="15%" y1="0%" x2="90%" y2="95%">
+              <stop id="root-b-0" offset="0%" stop-color="#DDD1C2" />
+              <stop id="root-b-1" offset="65%" stop-color="#C6B5A3" />
+              <stop id="root-b-2" offset="100%" stop-color="#B19D8F" />
+            </linearGradient>
+
+            <linearGradient id="whiten-sweep-grad" x1="0%" y1="100%" x2="25%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+              <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#F2FAFF" stop-opacity="1" />
+              <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="polish-sweep-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E4FFF9" stop-opacity="0" />
+              <stop offset="45%" stop-color="#E6FFF9" stop-opacity="0.92" />
+              <stop offset="55%" stop-color="#FFFFFF" stop-opacity="1" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="porcelain-cap-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="55%" stop-color="#F5F8FC" />
+              <stop offset="100%" stop-color="#DCE4EE" />
+            </linearGradient>
+
+            <linearGradient id="implant-shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#9AC6DF" stop-opacity="0.15" />
+              <stop offset="45%" stop-color="#EEF8FF" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#8EB7CE" stop-opacity="0.2" />
+            </linearGradient>
+
+            <linearGradient id="radiance-arc-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0" />
+              <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#FFF2DF" stop-opacity="0" />
+            </linearGradient>
+
+            <clipPath id="crown-clip">
+              <path id="crown-clip-path" d="" />
+            </clipPath>
+
+            <filter id="soft-blur" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+            <filter id="glow-blur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+          </defs>
+
+          <ellipse id="floor-shadow" cx="550" cy="495" rx="95" ry="18" fill="url(#floor-shadow-grad)" />
+
+          <g id="tooth-rig" transform="translate(550, 335)">
+            <g id="sedation-aura" opacity="0">
+              <ellipse cx="0" cy="6" rx="158" ry="178" fill="url(#sedation-aura-grad)" filter="url(#glow-blur)" />
+              <ellipse cx="0" cy="6" rx="112" ry="138" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.65" />
+              <ellipse cx="0" cy="6" rx="134" ry="160" fill="none" stroke="#BCE2FF" stroke-width="1.4" stroke-opacity="0.55" />
+            </g>
+
+            <g id="rejuvenation-arcs" opacity="0">
+              <path d="M -92 52 Q -124 -8 -84 -78" fill="none" stroke="url(#radiance-arc-grad)" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M -112 34 Q -144 -20 -106 -92" fill="none" stroke="url(#radiance-arc-grad)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M 92 52 Q 124 -8 84 -78" fill="none" stroke="url(#radiance-arc-grad)" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M 112 34 Q 144 -20 106 -92" fill="none" stroke="url(#radiance-arc-grad)" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+
+            <g id="tooth-tilt-group">
+              <g id="straighten-guides" opacity="0">
+                <path d="M -86 -52 A 96 96 0 0 0 -86 44" fill="none" stroke="#2B2627" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round" />
+                <path d="M 86 -52 A 96 96 0 0 1 86 44" fill="none" stroke="#2B2627" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round" />
+              </g>
+
+              <g id="roots-layer">
+                <path id="root-back" d="" fill="url(#root-back-grad)" />
+                <path id="root-front" d="" fill="url(#root-front-grad)" />
+                <path id="root-spec" d="" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+
+              <g id="implant-fx" opacity="0">
+                <g id="implant-threads" stroke="url(#implant-shimmer-grad)" stroke-width="2" stroke-linecap="round" fill="none"></g>
+                <ellipse id="implant-pulse-1" cx="0" cy="96" rx="46" ry="13" fill="none" stroke="#85C7EB" stroke-width="2" />
+                <ellipse id="implant-pulse-2" cx="0" cy="96" rx="68" ry="19" fill="none" stroke="#FFFFFF" stroke-width="1.6" />
+              </g>
+
+              <g id="crown-layer">
+                <path id="crown-body" d="" fill="url(#crown-base-grad)" />
+                <path id="crown-bounce" d="" fill="url(#pink-bounce-grad)" />
+
+                <g id="plaque-flecks" clip-path="url(#crown-clip)" opacity="0.55">
+                  <circle cx="-18" cy="-16" r="2.2" fill="#AE9B83" />
+                  <circle cx="24" cy="-28" r="1.7" fill="#B5A28B" />
+                  <circle cx="-6" cy="-42" r="1.9" fill="#B39F88" />
+                  <circle cx="14" cy="-6" r="2.1" fill="#AE9A82" />
+                  <circle cx="-30" cy="-34" r="1.4" fill="#B5A38C" />
+                </g>
+
+                <path id="cusp-back-lobe" d="" fill="url(#occlusal-grad)" opacity="0.55" />
+                <path id="cusp-valley" d="" fill="none" stroke="#B7A496" stroke-opacity="0.32" stroke-width="3.2" stroke-linecap="round" />
+                <path id="crown-rim-light" d="" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.2" />
+                <path id="crown-specular-main" d="" fill="url(#specular-grad)" />
+                <ellipse id="crown-specular-dot" cx="-24" cy="-54" rx="7" ry="12" fill="#FFFFFF" opacity="0.78" />
+                <circle id="bonding-glow" cx="32" cy="-70" r="16" fill="#FFFFFF" opacity="0" filter="url(#soft-blur)" />
+
+                <g clip-path="url(#crown-clip)">
+                  <rect id="whiten-wave" x="-120" y="90" width="240" height="86" fill="url(#whiten-sweep-grad)" opacity="0" transform="rotate(-12)" />
+                </g>
+
+                <g id="porcelain-crown-group" opacity="0">
+                  <path id="porcelain-crown-cap" d="" fill="url(#porcelain-cap-grad)" />
+                  <path id="porcelain-crown-spec" d="" fill="url(#specular-grad)" opacity="0.75" />
+                  <path id="porcelain-margin-flash" d="" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0" />
+                </g>
+
+                <g clip-path="url(#crown-clip)">
+                  <rect id="polish-wave" x="-190" y="-130" width="75" height="290" fill="url(#polish-sweep-grad)" opacity="0" transform="rotate(24)" />
+                </g>
+              </g>
+
+              <g id="sparkles-layer" opacity="0">
+                <path class="sparkle" data-phase="0.0" transform="translate(-44, -68) scale(0.95)" d="M 0 -13 Q 1.5 -1.5 13 0 Q 1.5 1.5 0 13 Q -1.5 1.5 -13 0 Q -1.5 -1.5 0 -13 Z" fill="#FFFFFF" />
+                <path class="sparkle" data-phase="1.9" transform="translate(46, -54) scale(0.75)" d="M 0 -13 Q 1.5 -1.5 13 0 Q 1.5 1.5 0 13 Q -1.5 1.5 -13 0 Q -1.5 -1.5 0 -13 Z" fill="#FFFFFF" />
+                <path class="sparkle" data-phase="3.6" transform="translate(28, -94) scale(0.65)" d="M 0 -13 Q 1.5 -1.5 13 0 Q 1.5 1.5 0 13 Q -1.5 1.5 -13 0 Q -1.5 -1.5 0 -13 Z" fill="#FFFFFF" />
+                <path class="sparkle" data-phase="5.1" transform="translate(-52, 6) scale(0.58)" d="M 0 -13 Q 1.5 -1.5 13 0 Q 1.5 1.5 0 13 Q -1.5 1.5 -13 0 Q -1.5 -1.5 0 -13 Z" fill="#FFFFFF" />
+              </g>
+
+              <g id="tooth-germ">
+                <path d="M 27 -40 L 34 -49 L 41 -39 L 53 -40 L 52 -28 L 61 -21 L 52 -13 L 54 -1 L 42 -2 L 35 8 L 27 -1 L 15 1 L 16 -11 L 7 -18 L 16 -26 L 14 -38 Z" fill="#75B66B" stroke="#477E48" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="27" cy="-25" r="6.5" fill="#FFFFFF" />
+                <circle cx="43" cy="-25" r="6.5" fill="#FFFFFF" />
+                <circle id="germ-pupil-left" cx="28" cy="-25" r="2.8" fill="#263238" />
+                <circle id="germ-pupil-right" cx="44" cy="-25" r="2.8" fill="#263238" />
+                <path d="M 31 -12 Q 36 -8 41 -12" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+
+          <g id="arrow-group" class="arrow-group">
+            <path id="arrow-shaft" class="arrow-shaft" d="" />
+            <path id="arrow-head" class="arrow-head" d="" />
+          </g>
+
+          <g id="apple-cursor" opacity="0" aria-hidden="true">
+            <path d="M 0 -4 C -15 -19 -29 -8 -25 8 C -21 26 -6 33 0 25 C 7 33 22 26 26 8 C 30 -8 15 -19 0 -4 Z" fill="#E33843" stroke="#A91E2B" stroke-width="2" />
+            <path d="M 0 -7 C -2 -17 1 -24 9 -29" fill="none" stroke="#60412D" stroke-width="4" stroke-linecap="round" />
+            <path d="M 5 -22 C 14 -32 25 -29 25 -20 C 17 -16 10 -16 5 -22 Z" fill="#6BAE51" />
+            <path d="M -13 1 C -12 -5 -8 -8 -4 -9" fill="none" stroke="#FFB2B7" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+          </g>
+
+          <g id="germ-brush" opacity="0" aria-hidden="true">
+            <g transform="rotate(-14)">
+              <path d="M 7 0 L 76 0" fill="none" stroke="#58A9B6" stroke-width="13" stroke-linecap="round" />
+              <rect x="-19" y="-10" width="31" height="20" rx="6" fill="#F9FCFF" stroke="#6D8790" stroke-width="2" />
+              <path d="M -14 11 L -14 19 M -7 11 L -7 20 M 0 11 L 0 19 M 7 11 L 7 18" fill="none" stroke="#D90D77" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </svg>
+
+        <div class="callout-layer">
+          <div class="callout-label" id="callout-label"></div>
+        </div>
+
+        <div class="ending-reveal" id="ending-reveal">
+          <h1 class="ending-headline" id="ending-headline">Are your teeth afraid?</h1>
+          <p class="ending-subline" id="ending-subline">We are here.</p>
+          <div class="ending-brand" id="ending-brand">
+            <img src="images/home/footerlogo.png" alt="Southside Dental Care Edinburgh" />
+            <div class="ending-ctas">
+              <a href="https://uk.dentalhub.online/soe/new/Southside%20Dental%20Care?pid=UKSOI01" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book Appointment</a>
+              <a href="#treatments" class="btn btn-outline">Explore Treatments ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-bottom-fade" id="story-bottom-fade"></div>
+    </div>
+
+    <!-- Interactive Step Progress Rail -->
+    <div class="story-progress-rail" id="story-rail" aria-label="Animation step navigation"></div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 1: PHILOSOPHY & PRACTICE STORY
+       ========================================================================= -->
+  <section class="section" id="philosophy">
+    <div class="container">
+      <div class="split-grid">
+        <div class="reveal">
+          <span class="section-eyebrow">Edinburgh Dental Practice · Est. 2008</span>
+          <h2 class="section-title">Your teeth, your choice.<br />Dentistry built around trust.</h2>
+          <p class="section-lead">
+            Housed in a thoughtfully restored former doctor’s surgery on Mayfield Road, Southside Dental Care pairs original architectural character with seven modern, accessible digital treatment rooms.
+          </p>
+          <blockquote class="quote-callout">
+            “Our purpose is to provide high-quality dental care in a relaxed, hygienic environment—empowering you to make informed choices for lifelong oral health and happy, confident smiles.”
+          </blockquote>
+          <p style="font-size:15px; color:var(--ink-soft);">
+            From routine prevention to advanced cosmetic restorations, our clinicians take time to understand your goals, lifestyle, and comfort—walking you through every option without pressure.
+          </p>
+
+          <div class="promises-grid">
+            <div class="promise-item">
+              <span class="promise-icon">✓</span>
+              <span>Gentle compassion—treating every patient like family.</span>
+            </div>
+            <div class="promise-item">
+              <span class="promise-icon">✓</span>
+              <span>Your safety, voice, and comfort always come first.</span>
+            </div>
+            <div class="promise-item">
+              <span class="promise-icon">✓</span>
+              <span>Ethical, transparent advice with written estimates.</span>
+            </div>
+            <div class="promise-item">
+              <span class="promise-icon">✓</span>
+              <span>Prevention-focused guidance for lifelong dental health.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-collage reveal">
+          <div class="photo-card tall">
+            <img src="images/home/h1.jpg.jpeg" alt="Dr Leanne Branton speaking warmly with a patient in surgery" loading="lazy" />
+          </div>
+          <div class="photo-card square">
+            <img src="images/home/Southside_Dental_General-18.jpg.jpeg" alt="Patient smiling with mirror after dental care" loading="lazy" />
+          </div>
+          <div class="photo-card square">
+            <img src="images/home/h3.jpg.jpeg" alt="Welcoming family lounge at Southside Dental Care" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip reveal">
+        <div class="stat-box">
+          <div class="stat-num">7</div>
+          <div class="stat-label">State-of-the-art digital surgeries</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2008</div>
+          <div class="stat-label">Serving Edinburgh &amp; beyond</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">B1</div>
+          <div class="stat-label">Guaranteed Enlighten whitening shade</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">0%</div>
+          <div class="stat-label">Interest-free finance over 6 months</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: TREATMENTS & ENLIGHTEN WHITENING SPOTLIGHT
+       ========================================================================= -->
+  <section class="section section-soft" id="treatments">
+    <div class="container">
+      <div class="treatments-header reveal">
+        <div>
+          <span class="section-eyebrow">Clinical &amp; Cosmetic Expertise</span>
+          <h2 class="section-title">Treatments tailored to your smile</h2>
+          <p class="section-lead">Explore preventative, restorative, orthodontic, and anxiety-friendly treatments—all under one roof in Edinburgh.</p>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="Filter treatments">
+          <button type="button" class="filter-btn is-active" data-filter="all">All Treatments</button>
+          <button type="button" class="filter-btn" data-filter="cosmetic">Cosmetic</button>
+          <button type="button" class="filter-btn" data-filter="restorative">Restorative</button>
+          <button type="button" class="filter-btn" data-filter="comfort">Prevention &amp; Comfort</button>
+        </div>
+      </div>
+
+      <div class="treatments-grid reveal">
+        <article class="treatment-card" data-category="cosmetic">
+          <div class="treatment-thumb">
+            <img src="images/home/Teeth-Whitening-400x250-1.jpg.jpeg" alt="Enlighten teeth whitening custom tray" loading="lazy" />
+          </div>
+          <div class="treatment-body">
+            <span class="treatment-tag">Cosmetic · Regional Centre of Excellence</span>
+            <h3 class="treatment-title">Enlighten Teeth Whitening</h3>
+            <p class="treatment-desc">Lighten teeth by up to 16 shades with the only whitening system guaranteed to reach VITA shade B1—minimizing sensitivity.</p>
+            <a href="#enlighten-faq" class="treatment-link">View protocol &amp; pricing →</a>
+          </div>
+        </article>
+
+        <article class="treatment-card" data-category="restorative">
+          <div class="treatment-thumb">
+            <img src="images/home/implants-400x250-1.jpg.jpeg" alt="Dental implant consultation photography" loading="lazy" />
+          </div>
+          <div class="treatment-body">
+            <span class="treatment-tag">Restorative</span>
+            <h3 class="treatment-title">Dental Implants</h3>
+            <p class="treatment-desc">Strong, natural-looking replacements for missing teeth designed to restore bite stability, confidence, and long-term jawbone health.</p>
+            <a href="#dental-implants" class="treatment-link">Explore implant care →</a>
+          </div>
+        </article>
+
+        <article class="treatment-card" data-category="cosmetic">
+          <div class="treatment-thumb">
+            <img src="images/home/Tooth-Straightening-400x250-1.jpg.jpeg" alt="Orthodontic teeth straightening demonstration" loading="lazy" />
+          </div>
+          <div class="treatment-body">
+            <span class="treatment-tag">Orthodontics</span>
+            <h3 class="treatment-title">Teeth Straightening</h3>
+            <p class="treatment-desc">Modern, discreet alignment options via Southside Orthodontics to gently move teeth into balanced harmony for adults and teens.</p>
+            <a href="https://southsideorthodontics.co.uk/" target="_blank" rel="noopener noreferrer" class="treatment-link">Explore Southside Orthodontics →</a>
+          </div>
+        </article>
+
+        <article class="treatment-card" data-category="cosmetic">
+          <div class="treatment-thumb">
+            <img src="images/home/compositebonding.jpg.jpeg" alt="Close-up smile design for composite bonding" loading="lazy" />
+          </div>
+          <div class="treatment-body">
+            <span class="treatment-tag">Cosmetic</span>
+            <h3 class="treatment-title">Composite Bonding</h3>
+            <p class="treatment-desc">Minimally invasive artistry to repair chipped edges, close small gaps, and refine tooth symmetry—often in a single pain-free visit.</p>
+            <a href="#composite-bonding" class="treatment-link">Explore composite bonding →</a>
+          </div>
+        </article>
+
+        <article class="treatment-card" data-category="restorative">
+          <div class="treatment-thumb">
+            <img src="images/home/same-day-400x250-1.jpg.jpeg" alt="Digital intraoral scan for same day restorations" loading="lazy" />
+          </div>
+          <div class="treatment-body">
+            <span class="treatment-tag">Digital Dentistry</span>
+            <h3 class="treatment-title">Same Day Restorations</h3>
+            <p class="treatment-desc">Precision 3D intraoral scanning eliminates messy impressions so custom porcelain crowns and inlays are crafted quickly and accurately.</p>
+            <a href="#same-day-restorations" class="treatment-link">Explore same day care →</a>
+          </div>
+        </article>
+
+        <article class="treatment-card" data-category="comfort">
+          <div class="treatment-thumb">
+            <img src="images/home/hygenie-400x250-1.jpg.jpeg" alt="Dental hygienist performing gentle preventive care" loading="lazy" />
+          </div>
+          <div class="treatment-body">
+            <span class="treatment-tag">Prevention &amp; Comfort</span>
+            <h3 class="treatment-title">Direct Access Hygiene &amp; Sedation</h3>
+            <p class="treatment-desc">Book thorough hygiene appointments directly without a prior exam—plus in-house conscious sedation for nervous or anxious patients.</p>
+            <a href="https://uk.dentalhub.online/soe/new/Southside%20Dental%20Care?pid=UKSOI01" target="_blank" rel="noopener noreferrer" class="treatment-link">Book a calm visit →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Enlighten Spotlight & Interactive FAQ -->
+      <div class="enlighten-spotlight reveal" id="enlighten-faq">
+        <div>
+          <span class="section-eyebrow">Spotlight · Enlighten Smiles</span>
+          <h3 class="section-title" style="font-size:clamp(24px, 3vw, 32px);">Guaranteed VITA Shade B1 Whitening</h3>
+          <p class="section-lead" style="font-size:15.5px;">
+            As an Enlighten Regional Centre of Excellence, we follow a gentle 4-week journey combining protective desensitising serum, custom night trays, and a final day-15 surgery finish.
+          </p>
+          <div class="price-badges">
+            <span class="price-pill">£450 – £550 Full Treatment</span>
+            <span class="price-pill">£50 Maintenance Syringes</span>
+            <span class="price-pill">6 Months 0% Finance</span>
+          </div>
+          <div class="whitening-feature">
+            <img src="images/whitening/whitening.jpg" alt="Enlighten teeth whitening treatment at Southside Dental Care" loading="lazy" />
+          </div>
+          <div style="margin-top:24px;">
+            <a href="https://uk.dentalhub.online/soe/new/Southside%20Dental%20Care?pid=UKSOI01" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book Whitening Assessment</a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>How white will my teeth get?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer" style="max-height:200px;">
+              <div class="faq-answer-inner">
+                Enlighten Smiles can lighten teeth by up to 16 shades and is guaranteed to achieve VITA shade B1—delivering a bright yet natural-looking smile.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How long does the process take?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                4 weeks total: digital impressions first, two weeks of serum preparation, 14 nights wearing custom trays at home, and an in-surgery finish on day 15.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Is it safe and pain-free?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. The active whitening formula has over 100 years of safe dental use, and you receive dedicated serum toothpaste to ease temporary sensitivity.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Will existing crowns, veneers, or fillings whiten?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                No—restorations do not change shade. We recommend whitening first so any new bonding, veneers, or crowns can be matched seamlessly afterward.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do I maintain my results?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Results last indefinitely with simple upkeep: wear your custom trays for one night every other month using a £50 maintenance syringe.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:48px;">
+        <span class="section-eyebrow">Real Patient Results</span>
+        <h3 class="section-title" style="font-size:clamp(24px, 3vw, 32px);">Whitening before &amp; after</h3>
+        <p class="section-lead">Drag each slider to compare the before and after results.</p>
+        <div class="comparison-gallery">
+          <figure class="comparison-card">
+            <div class="comparison-image">
+              <img src="images/whitening/whityening2before.jpg" alt="Before teeth whitening, example one" loading="lazy" />
+              <img class="comparison-after" src="images/whitening/whityening2after.jpg" alt="After teeth whitening, example one" loading="lazy" />
+              <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+            </div>
+            <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare whitening example one before and after" />
+            <figcaption class="comparison-caption">Whitening result 1</figcaption>
+          </figure>
+          <figure class="comparison-card">
+            <div class="comparison-image">
+              <img src="images/whitening/whitening3before.jpg" alt="Before teeth whitening, example two" loading="lazy" />
+              <img class="comparison-after" src="images/whitening/whitening3after.jpg" alt="After teeth whitening, example two" loading="lazy" />
+              <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+            </div>
+            <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare whitening example two before and after" />
+            <figcaption class="comparison-caption">Whitening result 2</figcaption>
+          </figure>
+          <figure class="comparison-card">
+            <div class="comparison-image">
+              <img src="images/whitening/whitening4before.jpg" alt="Before teeth whitening, example three" loading="lazy" />
+              <img class="comparison-after" src="images/whitening/whitening4after.jpg" alt="After teeth whitening, example three" loading="lazy" />
+              <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+            </div>
+            <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare whitening example three before and after" />
+            <figcaption class="comparison-caption">Whitening result 3</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dental-implants">
+    <div class="container">
+      <div class="split-grid reveal">
+        <div>
+          <span class="section-eyebrow">Restore comfort &amp; confidence</span>
+          <h2 class="section-title">Dental Implants</h2>
+          <p class="section-lead">With over a decade of experience, Dr Leanne Branton offers experienced implant care, including aesthetic-zone treatment planned with digital technology.</p>
+          <p style="margin-top:18px; color:var(--ink-soft);">
+            A dental implant is a titanium post that bonds with the surrounding bone and supports a replacement tooth. Once fitted, it acts as a fixed tooth and does not need to be removed. Your clinician will assess your individual needs and explain the options, expected timeline, and costs before treatment.
+          </p>
+          <div class="care-card is-accent" style="margin-top:22px;">
+            <h3 class="treatment-title">Personalised treatment planning</h3>
+            <ul class="care-list">
+              <li>Implants can replace a single tooth or support a bridge or denture.</li>
+              <li>Some cases allow an implant to be placed at the time of extraction; others need a healing period first.</li>
+              <li>Local anaesthetic is commonly used, and sedation may be suitable for more complex treatment or nervous patients.</li>
+              <li>Regular maintenance helps protect the health and lifespan of your implant.</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-primary" style="margin-top:22px;">Ask about dental implants</a>
+        </div>
+        <div class="photo-collage">
+          <div class="photo-card tall">
+            <img src="images/implants/lecture1.jpg" alt="Dental implant care and digital dentistry" loading="lazy" />
+          </div>
+          <div class="photo-card square">
+            <img src="images/implants/lecture2.jpg" alt="Dental implant treatment at Southside Dental Care" loading="lazy" />
+          </div>
+          <div class="photo-card square">
+            <img src="images/home/implants-400x250-1.jpg.jpeg" alt="Dental implant consultation" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="composite-bonding">
+    <div class="container reveal">
+      <span class="section-eyebrow">Conservative cosmetic dentistry</span>
+      <h2 class="section-title">Composite Bonding</h2>
+      <p class="section-lead">
+        Composite bonding is a treatment that allows us to build up the teeth in white or tooth-coloured filling material, which we match exactly to the colour of a tooth to give undetectable results. It’s extremely conservative, which means we can often carry out composite bonding with little to no damage to the tooth underneath. This helps to preserve the natural enamel, particularly compared to other cosmetic restorations such as porcelain veneers or crowns. It is often also much more affordable than these traditional cosmetic restorations. Composite can also be easily adjusted and repaired, and can be used in a number of different situations. We can use composite bonding for very slight and natural adjustments, or to make more noticeable and significant changes. It is often used to repair chips and uneven edges, to close gaps and spaces between teeth, and even to improve the colour and perceived position of teeth. Book a consultation with our dentist Jasmin Dingri now to see if composite bonding can help you achieve the beautiful smile you’ve been dreaming of.
+      </p>
+      <div style="margin-top:24px;">
+        <a href="#contact" class="btn btn-primary">Book a bonding consultation</a>
+      </div>
+      <div class="comparison-gallery">
+        <figure class="comparison-card">
+          <div class="comparison-image">
+            <img src="images/bonding/bonding1before.jpg" alt="Before composite bonding, example one" loading="lazy" />
+            <img class="comparison-after" src="images/bonding/bonding1after.jpg" alt="After composite bonding, example one" loading="lazy" />
+            <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+          </div>
+          <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare bonding example one before and after" />
+          <figcaption class="comparison-caption">Composite bonding result 1</figcaption>
+        </figure>
+        <figure class="comparison-card">
+          <div class="comparison-image">
+            <img src="images/bonding/bonding2before.jpg" alt="Before composite bonding, example two" loading="lazy" />
+            <img class="comparison-after" src="images/bonding/bonding2adfter.jpg" alt="After composite bonding, example two" loading="lazy" />
+            <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+          </div>
+          <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare bonding example two before and after" />
+          <figcaption class="comparison-caption">Composite bonding result 2</figcaption>
+        </figure>
+        <figure class="comparison-card">
+          <div class="comparison-image">
+            <img src="images/bonding/bonding3before.jpg" alt="Before composite bonding, example three" loading="lazy" />
+            <img class="comparison-after" src="images/bonding/bonding3after.jpg" alt="After composite bonding, example three" loading="lazy" />
+            <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+          </div>
+          <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare bonding example three before and after" />
+          <figcaption class="comparison-caption">Composite bonding result 3</figcaption>
+        </figure>
+        <figure class="comparison-card">
+          <div class="comparison-image">
+            <img src="images/bonding/bonding4before.jpg" alt="Before composite bonding, example four" loading="lazy" />
+            <img class="comparison-after" src="images/bonding/bonding4after.jpg" alt="After composite bonding, example four" loading="lazy" />
+            <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+          </div>
+          <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare bonding example four before and after" />
+          <figcaption class="comparison-caption">Composite bonding result 4</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="same-day-restorations">
+    <div class="container reveal">
+      <span class="section-eyebrow">Digital Dentistry · CEREC</span>
+      <h2 class="section-title">Same Day Restorations</h2>
+      <p class="section-lead">
+        Digital scanning and CEREC milling can help us create crowns, bridges, veneers, inlays and onlays in a single appointment. Your dentist will confirm which restoration is right for you and whether same-day treatment is suitable.
+      </p>
+      <div class="care-cards">
+        <article class="care-card"><h3 class="treatment-title">Crowns</h3><p class="treatment-desc">A crown covers and protects a tooth weakened by decay, a large filling or damage, restoring its shape and size.</p></article>
+        <article class="care-card"><h3 class="treatment-title">Bridges &amp; veneers</h3><p class="treatment-desc">Bridges replace missing teeth by spanning a gap; veneers cover the front of teeth and may improve colour, shape or spacing. Options and costs are discussed in consultation.</p></article>
+      </div>
+      <div class="comparison-gallery">
+        <figure class="comparison-card">
+          <div class="comparison-image">
+            <img src="images/restoration/Restoration-Before.jpg" alt="Before same day restoration, example one" loading="lazy" />
+            <img class="comparison-after" src="images/restoration/Restoration-after.jpg" alt="After same day restoration, example one" loading="lazy" />
+            <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+          </div>
+          <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare restoration example one before and after" />
+          <figcaption class="comparison-caption">Restoration result 1</figcaption>
+        </figure>
+        <figure class="comparison-card">
+          <div class="comparison-image">
+            <img src="images/restoration/white-filling-before.jpg" alt="Before same day restoration, example two" loading="lazy" />
+            <img class="comparison-after" src="images/restoration/white-fillilng-after.jpg" alt="After same day restoration, example two" loading="lazy" />
+            <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+          </div>
+          <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare restoration example two before and after" />
+          <figcaption class="comparison-caption">Restoration result 2</figcaption>
+        </figure>
+        <figure class="comparison-card">
+          <div class="comparison-image">
+            <img src="images/restoration/restoration2-before.jpg" alt="Before same day restoration, example three" loading="lazy" />
+            <img class="comparison-after" src="images/restoration/restoration2-after.jpg" alt="After same day restoration, example three" loading="lazy" />
+            <span class="comparison-label before">Before</span><span class="comparison-label after">After</span><span class="comparison-divider"></span>
+          </div>
+          <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Compare restoration example three before and after" />
+          <figcaption class="comparison-caption">Restoration result 3</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: DIGITAL DENTISTRY, NHS & PRIVATE REGISTRATION
+       ========================================================================= -->
+  <section class="section" id="digital-care">
+    <div class="container">
+      <div class="split-grid reveal">
+        <div class="photo-card tall" style="grid-column:auto; aspect-ratio:16/10;">
+          <img src="images/home/sbg.jpg.jpeg" alt="Digital 3D intraoral scanning at Southside Dental Care" loading="lazy" />
+        </div>
+        <div>
+          <span class="section-eyebrow">Precision &amp; Comfort</span>
+          <h2 class="section-title">Digital Dentistry &amp; Transparent Care</h2>
+          <p class="section-lead">
+            Our investment in 3D digital scanning and chairside diagnostics makes visits faster, cleaner, and far more accurate—without uncomfortable traditional moulds.
+          </p>
+        </div>
+      </div>
+
+      <div class="care-cards reveal">
+        <div class="care-card is-accent">
+          <span class="treatment-tag">Private &amp; Membership</span>
+          <h3 class="treatment-title">Private Registration &amp; Plans</h3>
+          <ul class="care-list">
+            <li>Private registrations now open for both <strong>Pay-As-You-Go</strong> and <strong>Plan Membership</strong> patients.</li>
+            <li>Comprehensive access to cosmetic, implant, hygiene, and facial rejuvenation services.</li>
+            <li>Written treatment estimates provided beforehand—plus <strong>6-month 0% interest-free finance</strong> on eligible care.</li>
+            <li>In-house <strong>conscious sedation</strong> available if dental visits make you anxious.</li>
+          </ul>
+          <div style="margin-top:22px;">
+            <a href="https://uk.dentalhub.online/soe/new/Southside%20Dental%20Care?pid=UKSOI01" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Register Online</a>
+          </div>
+        </div>
+
+        <div class="care-card">
+          <span class="treatment-tag">NHS Scotland</span>
+          <h3 class="treatment-title">NHS &amp; You</h3>
+          <ul class="care-list">
+            <li>Covers all clinically necessary treatment to secure and maintain oral health, with optional private upgrades clearly costed upfront.</li>
+            <li><strong>12-month NHS guarantee:</strong> fillings, root fillings, inlays, or crowns replaced free of charge within 12 months (exclusions apply for temporary work, accidents, or treatment against advice).</li>
+            <li>If your usual dentist is unavailable, another Southside clinician sees you seamlessly without affecting your registration.</li>
+            <li>Please give at least <strong>24 hours’ notice</strong> for cancellations; out-of-hours emergencies are handled via <strong>NHS 24 on 111</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: OUR CLINICIANS & SUPPORT TEAM
+       ========================================================================= -->
+  <section class="section section-warm" id="team">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-eyebrow">The People Behind Your Smile</span>
+        <h2 class="section-title">Meet Our Edinburgh Team</h2>
+        <p class="section-lead">
+          Carefully chosen for clinical skill and warmth, our dentists collaborate closely with our hygienists, dental nurses, and reception team—overseen by Practice Manager Aimi Branton-Bouglas.
+        </p>
+      </div>
+
+      <div class="team-showcase reveal">
+        <div class="team-hero-photo">
+          <img src="images/home/home1.jpg.jpeg" alt="Southside Dental Care clinicians together in surgery" loading="lazy" />
+          <div class="team-hero-caption">
+            <strong style="color:var(--ink);">Accessible 7-Surgery Practice</strong> — Step-free patient access and warm, unhurried appointments on Mayfield Road.
+          </div>
+        </div>
+
+        <div>
+          <div class="roster-group-title">Our Clinicians</div>
+          <div class="roster-grid">
+            <div class="roster-pill"><span class="avatar-initials">LB</span><div><div class="roster-name">Dr Leanne Branton</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">RB</span><div><div class="roster-name">Rachael Binnie</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">JD</span><div><div class="roster-name">Dr Jasmin Dingri</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">AH</span><div><div class="roster-name">Aimee Hutchison</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">KM</span><div><div class="roster-name">Katrina Marr</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">LS</span><div><div class="roster-name">Dr Lucy Sinclair</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">KM</span><div><div class="roster-name">Dr Khaled Morsi Mohamed</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">MS</span><div><div class="roster-name">Maddy Smyth</div><div class="roster-role">Clinician</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">PR</span><div><div class="roster-name">Priya Roy</div><div class="roster-role">Clinician</div></div></div>
+          </div>
+
+          <div class="roster-group-title">Support &amp; Management</div>
+          <div class="roster-grid" style="margin-bottom:0;">
+            <div class="roster-pill"><span class="avatar-initials">AB</span><div><div class="roster-name">Aimi Branton-Bouglas</div><div class="roster-role">Practice Manager</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">KB</span><div><div class="roster-name">Karen Black</div><div class="roster-role">Support Staff</div></div></div>
+            <div class="roster-pill"><span class="avatar-initials">DK</span><div><div class="roster-name">Dominika Kulec</div><div class="roster-role">Support Staff</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: CURATED PATIENT STORIES SLIDER
+       ========================================================================= -->
+  <section class="section section-soft" id="stories">
+    <div class="container">
+      <div class="stories-header reveal">
+        <div>
+          <span class="section-eyebrow">Real Edinburgh Patients</span>
+          <h2 class="section-title">Why patients stay with us for years</h2>
+        </div>
+        <div class="slider-controls">
+          <button type="button" class="slider-btn" id="stories-prev" aria-label="Previous patient stories">←</button>
+          <button type="button" class="slider-btn" id="stories-next" aria-label="Next patient stories">→</button>
+        </div>
+      </div>
+
+      <div class="stories-viewport reveal" id="stories-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Patient testimonials">
+        <div class="stories-track" id="stories-track"></div>
+      </div>
+
+      <div class="stories-dots" id="stories-dots" aria-label="Testimonial slides"></div>
+    </div>
+  </section>
+
+  <section class="section section-warm" id="nervous-patients">
+    <div class="container">
+      <div class="split-grid reveal">
+        <div>
+          <span class="section-eyebrow">Calm, supportive care</span>
+          <h2 class="section-title">Nervous about visiting the dentist?</h2>
+          <p class="section-lead">Many people feel anxious about a dental visit. If fear is stopping you from getting the care you need, we’re here to help—without judgement.</p>
+          <p style="margin-top:18px; color:var(--ink-soft);">
+            IV sedation can create a deeply relaxed, dream-like state during treatment. Beforehand, you’ll meet with a member of our qualified sedation team to discuss your needs and whether sedation is appropriate. Our aim is to support your oral health while helping you feel safe and at ease.
+          </p>
+          <ul class="care-list">
+            <li>Supportive, stress-aware dentistry</li>
+            <li>Assessment with our sedation team before treatment</li>
+            <li>Complex procedures may feel quicker and fewer visits may be needed</li>
+            <li>Your comfort and individual needs guide your care</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="margin-top:22px;">Talk to us about feeling nervous</a>
+        </div>
+        <blockquote class="quote-callout">
+          “I am 41 years old and hadn’t visited the dentist since I was 16 due to a severe phobia. Thanks to the dedication and perseverance of Leanne and her team, my experience was pain-free and manageable. The difference this has made to my life has been immense—I can now smile in photographs and eat foods I had avoided for over 20 years.”<br /><br />
+          <strong>— Patient, Edinburgh</strong>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: CONTACT, ACCESSIBILITY & LOCATION
+       ========================================================================= -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <span class="section-eyebrow">Visit Us in Edinburgh</span>
+          <h2 class="section-title">Get in touch or book online</h2>
+          <p class="section-lead">
+            Whether you’re registering as a new patient, booking direct-access hygiene, or need calm support as a nervous patient, our reception team is here to help.
+          </p>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <strong>Address &amp; Accessibility</strong>
+              <p>Southside Dental Care, 125 Mayfield Road, Edinburgh, EH9 3AJ</p>
+              <p style="margin-top:6px; font-size:13px; color:var(--brand-magenta-dark); font-weight:600;">
+                Accessible Drop-Off: Our driveway is for accessible drop-off only (no parking at the bottom of the driveway).
+              </p>
+            </div>
+            <div class="info-card">
+              <strong>Reception &amp; Appointments</strong>
+              <p>
+                Phone: <a href="tel:01316675656"><strong>0131 667 5656</strong></a> ·
+                <a href="mailto:reception@southsidedental.co.uk">reception@southsidedental.co.uk</a> ·
+                <a href="mailto:info@southsidedental.co.uk">info@southsidedental.co.uk</a>
+              </p>
+            </div>
+            <div class="info-card">
+              <strong>Out-of-Hours Emergencies &amp; Feedback</strong>
+              <p>For urgent care outside surgery hours, call <a href="https://www.nhs24.scot/" target="_blank" rel="noopener noreferrer"><strong>NHS 24 on 111</strong></a>. Compliments or concerns? Ask for Practice Manager <strong>Aimi Branton-Bouglas</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-tabs" role="tablist" aria-label="Contact form type">
+            <button type="button" class="form-tab" id="message-tab" role="tab" aria-selected="true" aria-controls="message-panel">Contact Us</button>
+            <button type="button" class="form-tab" id="referral-tab" role="tab" aria-selected="false" aria-controls="referral-panel">Dentist Referral</button>
+          </div>
+
+          <div id="message-panel" role="tabpanel" aria-labelledby="message-tab">
+            <h3 class="treatment-title" style="margin-bottom:16px;">Send a message to reception</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name">Full Name *</label>
+                <input id="f-name" name="name" type="text" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone Number</label>
+                <input id="f-phone" name="phone" type="tel" placeholder="0131 ..." />
+              </div>
+            </div>
+            <div class="field" style="margin-top:16px;">
+              <label for="f-email">Email Address *</label>
+              <input id="f-email" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field" style="margin-top:16px;">
+              <label for="f-msg">Your Message</label>
+              <textarea id="f-msg" name="message" rows="4" placeholder="Tell us how we can help—or let us know if you feel nervous about visiting."></textarea>
+            </div>
+            <label class="checkbox-row" style="margin-top:16px;">
+              <input id="f-consent" type="checkbox" required />
+              <span>I agree to the <a href="https://www.southsidedental.co.uk/privacy-policy/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Privacy Policy</a></span>
+            </label>
+          </div>
+
+          <div id="referral-panel" class="referral-fields" role="tabpanel" aria-labelledby="referral-tab" hidden>
+            <h3 class="treatment-title">Dentist Referral</h3>
+            <div class="form-row">
+              <div class="field"><label for="r-patient-name">Patient Name *</label><input id="r-patient-name" name="patient_name" type="text" required /></div>
+              <div class="field"><label for="r-patient-email">Patients Email</label><input id="r-patient-email" name="patient_email" type="email" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="r-dob">Patients DOB</label><input id="r-dob" name="patient_dob" type="date" /></div>
+              <div class="field"><label for="r-phone">Patient Phone Number</label><input id="r-phone" name="patient_phone" type="tel" /></div>
+            </div>
+            <div class="field"><label for="r-address">Patient Address</label><input id="r-address" name="patient_address" type="text" autocomplete="street-address" /></div>
+            <div class="form-row">
+              <div class="field"><label for="r-postcode">Patient Postcode *</label><input id="r-postcode" name="patient_postcode" type="text" required autocomplete="postal-code" /></div>
+              <div class="field"><label for="r-practice">Referring Practice</label><input id="r-practice" name="referring_practice" type="text" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="r-dentist">Referring Dentist</label><input id="r-dentist" name="referring_dentist" type="text" /></div>
+              <div class="field"><label for="r-dentist-email">Dentist Email Address *</label><input id="r-dentist-email" name="dentist_email" type="email" required /></div>
+            </div>
+            <fieldset class="field" style="border:0;">
+              <legend style="font-size:13px;font-weight:600;margin-bottom:8px;">Private or NHS Treatment</legend>
+              <div class="service-options">
+                <label><input type="radio" name="treatment_type" value="Private" required /> Private</label>
+                <label><input type="radio" name="treatment_type" value="NHS" /> NHS</label>
+              </div>
+            </fieldset>
+            <fieldset class="field" style="border:0;">
+              <legend style="font-size:13px;font-weight:600;">Service Required * <span style="font-weight:400;color:var(--ink-muted);">(select all that apply)</span></legend>
+              <div class="service-options">
+                <label><input type="checkbox" name="service_required" value="Orthodontics with Dr Khaled Morsi Mohamed" /> Orthodontics with Dr Khaled Morsi Mohamed</label>
+                <label><input type="checkbox" name="service_required" value="OPG with Karen Black" /> OPG with Karen Black</label>
+                <label><input type="checkbox" name="service_required" value="CBCT with Dr Leanne Branton" /> CBCT with Dr Leanne Branton</label>
+                <label><input type="checkbox" name="service_required" value="Dental Implants with Dr Leanne Branton" /> Dental Implants with Dr Leanne Branton</label>
+                <label><input type="checkbox" name="service_required" value="Dental Implants with Dr Jasmin Dingri" /> Dental Implants with Dr Jasmin Dingri</label>
+                <label><input type="checkbox" name="service_required" value="Sedation with Dr Jasmin Dingri" /> Sedation with Dr Jasmin Dingri</label>
+                <label><input type="checkbox" name="service_required" value="Oral Surgery with Dr Jasmin Dingri" /> Oral Surgery with Dr Jasmin Dingri</label>
+                <label><input type="checkbox" name="service_required" value="Endodontics with Dr Kevin Colgan" /> Endodontics with Dr Kevin Colgan</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="r-clinical-info">Relevant Clinical Information/Reason for referral *</label>
+              <textarea id="r-clinical-info" name="clinical_information" rows="4" required></textarea>
+            </div>
+            <label class="checkbox-row">
+              <input id="r-terms" type="checkbox" required />
+              <span>I agree to the <a href="https://www.southsidedental.co.uk/privacy-policy/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">terms and conditions</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="contact-submit" style="width:100%;">Send Message</button>
+          <div class="form-status" id="form-status" role="status"></div>
+        </form>
+      </div>
+
+      <div class="map-panel reveal">
+        <iframe title="Map showing Southside Dental Care, Edinburgh" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Southside%20Dental%20Care%2C%20125%20Mayfield%20Road%2C%20Edinburgh%20EH9%203AJ&amp;output=embed"></iframe>
+        <a class="btn btn-outline" style="margin:14px;" href="https://maps.app.goo.gl/42AbFx71x8E6q3iY9" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <img src="images/home/footerlogo.png" alt="Southside Dental Care" class="footer-logo" />
+        <p style="font-size:14px; max-width:34ch; color:rgba(255,255,255,0.7);">
+          Cutting-edge, compassionate NHS &amp; private dentistry at 125 Mayfield Road, Edinburgh, EH9 3AJ.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-heading">Treatments</div>
+        <ul class="footer-links">
+          <li><a href="#enlighten-faq">Enlighten Teeth Whitening</a></li>
+          <li><a href="#dental-implants">Dental Implants</a></li>
+          <li><a href="https://southsideorthodontics.co.uk/" target="_blank" rel="noopener noreferrer">Teeth Straightening</a></li>
+          <li><a href="#composite-bonding">Composite Bonding</a></li>
+          <li><a href="#same-day-restorations">Same Day Restorations</a></li>
+          <li><a href="#treatments">Direct Access Hygiene</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Practice</div>
+        <ul class="footer-links">
+          <li><a href="#philosophy">Our Mission &amp; Promises</a></li>
+          <li><a href="#digital-care">NHS &amp; Private Plans</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="https://uk.dentalhub.online/soe/new/Southside%20Dental%20Care?pid=UKSOI01" target="_blank" rel="noopener noreferrer">Online Booking</a></li>
+          <li><a href="tel:01316675656">0131 667 5656</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-why">
+        <div class="footer-heading">Why Choose Us?</div>
+        <p>Your dental health matters! We are your cutting-edge Edinburgh dental team, serving the city and beyond. Discover our top-tier cosmetic dental treatments: implants, teeth straightening, whitening and more – your smile’s best friend! Anxiety? We’ve got you covered with conscious sedation right here in our practice. Your comfort is our priority.</p>
+        <button type="button" class="btn btn-primary" id="why-video-open">See Why:</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year-now"></span> Southside Dental Care · Edinburgh</span>
+      <span>125 Mayfield Road, EH9 3AJ · <a href="https://www.southsidedental.co.uk/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></span>
+    </div>
+  </footer>
+
+  <dialog class="video-modal" id="why-video-modal" aria-label="Why choose Southside Dental Care video">
+    <button type="button" class="video-modal-close" id="why-video-close" aria-label="Close video">×</button>
+    <video id="why-video" src="southtrain.mp4" controls loop playsinline preload="metadata"></video>
+  </dialog>
+
+  <!-- =========================================================================
+       JAVASCRIPT: SCROLL-DRIVEN 3D TOOTH ENGINE + UI INTERACTIVITY
+       ========================================================================= -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. SCROLL STORY CONFIGURATION (10 animation beats and final reveal)
+         ----------------------------------------------------------------------- */
+      const BEATS = [
+        {
+          id: "intro",
+          tag: "Start Here",
+          text: "What if your tooth...",
+          isIntro: true,
+          desktop: { labelX: 350, labelY: 188, align: "right", arrow: "M 366 196 C 422 192, 462 222, 488 268" },
+          mobile:  { labelX: 230, labelY: 112, align: "center", arrow: "M 230 144 C 228 176, 224 202, 224 236" }
+        },
+        {
+          id: "implants",
+          tag: "01 · Stability",
+          text: "Dental Implants",
+          desktop: { labelX: 332, labelY: 446, align: "right", arrow: "M 348 456 C 414 468, 466 458, 514 434" },
+          mobile:  { labelX: 230, labelY: 558, align: "center", arrow: "M 218 548 C 206 520, 206 492, 214 462" }
+        },
+        {
+          id: "straightening",
+          tag: "02 · Alignment",
+          text: "Teeth Straightening",
+          desktop: { labelX: 762, labelY: 288, align: "left", arrow: "M 746 298 C 702 296, 668 310, 628 328" },
+          mobile:  { labelX: 230, labelY: 558, align: "center", arrow: "M 272 548 C 304 510, 316 444, 294 388" }
+        },
+        {
+          id: "bonding",
+          tag: "03 · Sculpting",
+          text: "Composite Bonding",
+          desktop: { labelX: 754, labelY: 170, align: "left", arrow: "M 738 182 C 684 182, 634 202, 594 242" },
+          mobile:  { labelX: 230, labelY: 108, align: "center", arrow: "M 256 140 C 280 172, 280 210, 260 248" }
+        },
+        {
+          id: "whitening",
+          tag: "04 · Enlighten B1",
+          text: "Teeth Whitening",
+          desktop: { labelX: 336, labelY: 318, align: "right", arrow: "M 352 328 C 402 332, 444 328, 492 316" },
+          mobile:  { labelX: 230, labelY: 558, align: "center", arrow: "M 200 548 C 166 502, 162 432, 192 372" }
+        },
+        {
+          id: "restorations",
+          tag: "05 · Digital Scan",
+          text: "Same Day Restorations",
+          desktop: { labelX: 756, labelY: 186, align: "left", arrow: "M 740 198 C 686 202, 646 226, 608 264" },
+          mobile:  { labelX: 230, labelY: 108, align: "center", arrow: "M 218 140 C 204 176, 206 212, 224 244" }
+        },
+        {
+          id: "hygiene",
+          tag: "06 · Fresh Polish",
+          text: "Direct Access Hygiene",
+          desktop: { labelX: 344, labelY: 220, align: "right", arrow: "M 360 232 C 414 236, 456 254, 494 282" },
+          mobile:  { labelX: 230, labelY: 108, align: "center", arrow: "M 192 140 C 166 178, 166 226, 194 268" }
+        },
+        {
+          id: "sedation",
+          tag: "07 · Calm Comfort",
+          text: "Nervous Patients / Conscious Sedation",
+          desktop: { labelX: 748, labelY: 432, align: "left", arrow: "M 732 446 C 696 446, 674 428, 654 402" },
+          mobile:  { labelX: 230, labelY: 562, align: "center", arrow: "M 278 548 C 314 516, 326 474, 306 436" }
+        },
+        {
+          id: "rejuvenation",
+          tag: "08 · Radiance",
+          text: "Facial Rejuvenation",
+          desktop: { labelX: 758, labelY: 212, align: "left", arrow: "M 742 224 C 702 226, 678 242, 656 270" },
+          mobile:  { labelX: 230, labelY: 108, align: "center", arrow: "M 274 140 C 306 176, 314 222, 294 264" }
+        },
+        {
+          id: "germ-removal",
+          tag: "09 · Germ Removal",
+          text: "So, is the germ still disturbing?",
+          desktop: { labelX: 748, labelY: 432, align: "left", arrow: "M 732 446 C 696 446, 674 428, 654 402" },
+          mobile:  { labelX: 230, labelY: 558, align: "center", arrow: "M 278 548 C 314 516, 326 474, 306 436" }
+        }
+      ];
+
+      /* -----------------------------------------------------------------------
+         2. DOM ELEMENTS
+         ----------------------------------------------------------------------- */
+      const el = {
+        header: document.getElementById("site-header"),
+        mobileMenuBtn: document.getElementById("mobile-menu-btn"),
+        mobileDrawer: document.getElementById("mobile-drawer"),
+        scrollStory: document.getElementById("top"),
+        storyRail: document.getElementById("story-rail"),
+        bottomFade: document.getElementById("story-bottom-fade"),
+        svg: document.getElementById("scene-svg"),
+        toothRig: document.getElementById("tooth-rig"),
+        floorShadow: document.getElementById("floor-shadow"),
+        tiltGroup: document.getElementById("tooth-tilt-group"),
+        rootFront: document.getElementById("root-front"),
+        rootBack: document.getElementById("root-back"),
+        rootSpec: document.getElementById("root-spec"),
+        rootsLayer: document.getElementById("roots-layer"),
+        implantFx: document.getElementById("implant-fx"),
+        implantThreads: document.getElementById("implant-threads"),
+        implantPulse1: document.getElementById("implant-pulse-1"),
+        implantPulse2: document.getElementById("implant-pulse-2"),
+        straightenGuides: document.getElementById("straighten-guides"),
+        crownBody: document.getElementById("crown-body"),
+        crownBounce: document.getElementById("crown-bounce"),
+        crownClipPath: document.getElementById("crown-clip-path"),
+        cuspBackLobe: document.getElementById("cusp-back-lobe"),
+        cuspValley: document.getElementById("cusp-valley"),
+        crownRimLight: document.getElementById("crown-rim-light"),
+        crownSpecMain: document.getElementById("crown-specular-main"),
+        crownSpecDot: document.getElementById("crown-specular-dot"),
+        plaqueFlecks: document.getElementById("plaque-flecks"),
+        bondingGlow: document.getElementById("bonding-glow"),
+        whitenWave: document.getElementById("whiten-wave"),
+        porcelainGroup: document.getElementById("porcelain-crown-group"),
+        porcelainCap: document.getElementById("porcelain-crown-cap"),
+        porcelainSpec: document.getElementById("porcelain-crown-spec"),
+        porcelainFlash: document.getElementById("porcelain-margin-flash"),
+        polishWave: document.getElementById("polish-wave"),
+        sparklesLayer: document.getElementById("sparkles-layer"),
+        sedationAura: document.getElementById("sedation-aura"),
+        rejuvArcs: document.getElementById("rejuvenation-arcs"),
+        arrowGroup: document.getElementById("arrow-group"),
+        arrowShaft: document.getElementById("arrow-shaft"),
+        arrowHead: document.getElementById("arrow-head"),
+        calloutLabel: document.getElementById("callout-label"),
+        endingReveal: document.getElementById("ending-reveal"),
+        endingHeadline: document.getElementById("ending-headline"),
+        endingSubline: document.getElementById("ending-subline"),
+        endingBrand: document.getElementById("ending-brand"),
+        germ: document.getElementById("tooth-germ"),
+        germPupilLeft: document.getElementById("germ-pupil-left"),
+        germPupilRight: document.getElementById("germ-pupil-right"),
+        appleCursor: document.getElementById("apple-cursor"),
+        germBrush: document.getElementById("germ-brush"),
+        crownStop0: document.getElementById("crown-stop-0"),
+        crownStop1: document.getElementById("crown-stop-1"),
+        crownStop2: document.getElementById("crown-stop-2"),
+        crownStop3: document.getElementById("crown-stop-3"),
+        occlusalStop1: document.getElementById("occlusal-stop-1"),
+        occlusalStop2: document.getElementById("occlusal-stop-2"),
+        rootF0: document.getElementById("root-f-0"),
+        rootF1: document.getElementById("root-f-1"),
+        rootF2: document.getElementById("root-f-2"),
+        rootB0: document.getElementById("root-b-0"),
+        rootB1: document.getElementById("root-b-1"),
+        rootB2: document.getElementById("root-b-2")
+      };
+
+      const sparkleNodes = Array.from(el.sparklesLayer.querySelectorAll(".sparkle"));
+      const sparkleBaseTransforms = sparkleNodes.map(n => n.getAttribute("transform"));
+
+      // Build one progress dot per animation beat plus the final reveal.
+      const railDots = [];
+      for (let i = 0; i <= 10; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "rail-dot";
+        dot.setAttribute("aria-label", i < BEATS.length ? BEATS[i].text : "Final Reveal");
+        dot.title = i < BEATS.length ? BEATS[i].text : "Southside Dental Care";
+        dot.addEventListener("click", () => scrollToStep(i));
+        el.storyRail.appendChild(dot);
+        railDots.push(dot);
+      }
+
+      /* -----------------------------------------------------------------------
+         3. MATH & COLOR HELPERS
+         ----------------------------------------------------------------------- */
+      const clamp01 = v => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+      function smoothMin(a, b, k) {
+        const h = clamp01(0.5 + 0.5 * (b - a) / k);
+        return lerp(b, a, h) - k * h * (1 - h);
+      }
+
+      function hexToRgb(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+
+      function lerpColor(hexA, hexB, t) {
+        const a = hexToRgb(hexA);
+        const b = hexToRgb(hexB);
+        return `rgb(${Math.round(lerp(a[0], b[0], t))}, ${Math.round(lerp(a[1], b[1], t))}, ${Math.round(lerp(a[2], b[2], t))})`;
+      }
+
+      function pointsToSplinePath(pts, closed = false) {
+        const n = pts.length;
+        if (n < 2) return "";
+        let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+        for (let i = 0; i < (closed ? n : n - 1); i++) {
+          const p0 = pts[(i - 1 + n) % n];
+          const p1 = pts[i % n];
+          const p2 = pts[(i + 1) % n];
+          const p3 = pts[(i + 2) % n];
+          const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+          const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+          const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+          const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+          d += ` C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+        }
+        if (closed) d += " Z";
+        return d;
+      }
+
+      /* -----------------------------------------------------------------------
+         4. 3D-SHADED SVG TOOTH ENGINE
+         ----------------------------------------------------------------------- */
+      const CROWN_SLICES = 10;
+      const AZIMUTH_SAMPLES = 36;
+      const PITCH_SIN = 0.145;
+      const CUSPS_3D = [
+        { x: -24, y: -86, z: 18, id: 0 },
+        { x: 24,  y: -86, z: 18, id: 1 },
+        { x: -24, y: -86, z: -18, id: 2 },
+        { x: 24,  y: -86, z: -18, id: 3 }
+      ];
+
+      function crownRadiusProfile(u) {
+        const bulge = Math.sin(Math.PI * Math.pow(u, 0.72));
+        return 46 + 18 * bulge - 11 * Math.pow(u, 2.2);
+      }
+
+      function renderTooth3D(theta, chipAmount, showPorcelain, crownLockFlash) {
+        const cosT = Math.cos(theta);
+        const sinT = Math.sin(theta);
+
+        const rotCusps = CUSPS_3D.map(c => {
+          const rx = c.x * cosT + c.z * sinT;
+          const rz = -c.x * sinT + c.z * cosT;
+          const ry = c.y - rz * PITCH_SIN;
+          return { x: rx, y: ry, z: rz, id: c.id };
+        });
+
+        const leftWall = [];
+        const rightWall = [];
+        for (let s = 0; s <= CROWN_SLICES; s++) {
+          const u = s / CROWN_SLICES;
+          const yBase = lerp(-60, 20, u);
+          const rxBase = crownRadiusProfile(u);
+          const rzBase = rxBase * 0.84;
+          let minX = Infinity, maxX = -Infinity, minZ = 0, maxZ = 0;
+
+          for (let a = 0; a < AZIMUTH_SAMPLES; a++) {
+            const phi = (a / AZIMUTH_SAMPLES) * Math.PI * 2;
+            const lobe = 1 + 0.055 * Math.cos(4 * phi);
+            const lx = rxBase * lobe * Math.cos(phi);
+            const lz = rzBase * lobe * Math.sin(phi);
+            const wx = lx * cosT + lz * sinT;
+            const wz = -lx * sinT + lz * cosT;
+            if (wx < minX) { minX = wx; minZ = wz; }
+            if (wx > maxX) { maxX = wx; maxZ = wz; }
+          }
+          leftWall.push([minX, yBase - minZ * PITCH_SIN * 0.45]);
+          rightWall.push([maxX, yBase - maxZ * PITCH_SIN * 0.45]);
+        }
+
+        const [xL, yL] = leftWall[0];
+        const [xR, yR] = rightWall[0];
+        const cusp1 = rotCusps[1];
+        const chipWorldX = cusp1.x + (cusp1.x >= 0 ? 9 : -9);
+
+        const topSamples = 20;
+        const topSkyline = [];
+        for (let i = 0; i <= topSamples; i++) {
+          const frac = i / topSamples;
+          const x = lerp(xR, xL, frac);
+          let ySky = -62;
+          for (let k = 0; k < 4; k++) {
+            const c = rotCusps[k];
+            const dx = (x - c.x) / 22;
+            let dome = (c.y + 20) - 22 * Math.exp(-dx * dx * 1.15);
+            if (c.id === 1 && chipAmount > 0.002) {
+              const cdx = (x - chipWorldX) / 8.5;
+              dome += chipAmount * 14.5 * Math.exp(-cdx * cdx);
+            }
+            ySky = k === 0 ? dome : smoothMin(ySky, dome, 5.2);
+          }
+          const endBlend = Math.pow(Math.abs(frac - 0.5) * 2, 3.2);
+          topSkyline.push([x, lerp(ySky, lerp(yR, yL, frac), endBlend * 0.85)]);
+        }
+
+        if (chipAmount > 0.002 && chipAmount < 0.99) {
+          el.bondingGlow.setAttribute("cx", chipWorldX.toFixed(1));
+          el.bondingGlow.setAttribute("cy", (cusp1.y + 10).toFixed(1));
+        }
+
+        const fullCrownPts = [
+          ...leftWall,
+          [0, 26],
+          ...rightWall.slice().reverse(),
+          ...topSkyline.slice(1, -1)
+        ];
+        const crownPathD = pointsToSplinePath(fullCrownPts, true);
+        el.crownBody.setAttribute("d", crownPathD);
+        el.crownBounce.setAttribute("d", crownPathD);
+        el.crownClipPath.setAttribute("d", crownPathD);
+
+        const sortedByZ = rotCusps.slice().sort((a, b) => a.z - b.z);
+        const frontLeft = sortedByZ.slice(2).sort((a, b) => a.x - b.x)[0];
+        const frontRight = sortedByZ.slice(2).sort((a, b) => a.x - b.x)[1];
+
+        el.cuspBackLobe.setAttribute(
+          "d",
+          `M ${(xL + 6).toFixed(1)} -54 Q 0 -78 ${(xR - 6).toFixed(1)} -54 Q 0 -36 ${(xL + 6).toFixed(1)} -54 Z`
+        );
+        el.cuspValley.setAttribute(
+          "d",
+          `M ${(frontLeft.x * 0.55).toFixed(1)} ${(frontLeft.y + 32).toFixed(1)} Q 0 ${(lerp(frontLeft.y, frontRight.y, 0.5) + 42).toFixed(1)} ${(frontRight.x * 0.55).toFixed(1)} ${(frontRight.y + 32).toFixed(1)}`
+        );
+
+        const specX = lerp(xL * 0.72, xL * 0.45, (Math.sin(theta) + 1) * 0.5);
+        const specW = 14 + 4 * Math.cos(theta * 2);
+        const specD = `M ${specX.toFixed(1)} -54 C ${(specX - 5).toFixed(1)} -32, ${(specX - 3).toFixed(1)} -8, ${(specX + 6).toFixed(1)} 10 C ${(specX + specW).toFixed(1)} 12, ${(specX + specW - 4).toFixed(1)} -10, ${(specX + specW - 2).toFixed(1)} -52 Z`;
+        el.crownSpecMain.setAttribute("d", specD);
+        el.crownSpecDot.setAttribute("cx", (specX + 6).toFixed(1));
+        el.crownSpecDot.setAttribute("cy", "-50");
+        el.crownRimLight.setAttribute("d", pointsToSplinePath(topSkyline.slice(Math.floor(topSamples * 0.48)), false));
+
+        if (showPorcelain) {
+          const capCutIdx = Math.floor(CROWN_SLICES * 0.56);
+          const capLeft = leftWall.slice(0, capCutIdx + 1);
+          const capRight = rightWall.slice(0, capCutIdx + 1).reverse();
+          const cutL = capLeft[capLeft.length - 1];
+          const cutR = capRight[0];
+          const marginMid = [0, lerp(cutL[1], cutR[1], 0.5) + 7];
+          const capPts = [...capLeft, marginMid, ...capRight, ...topSkyline.slice(1, -1)];
+          el.porcelainCap.setAttribute("d", pointsToSplinePath(capPts, true));
+          el.porcelainSpec.setAttribute("d", specD);
+          el.porcelainFlash.setAttribute(
+            "d",
+            `M ${cutL[0].toFixed(1)} ${cutL[1].toFixed(1)} Q 0 ${marginMid[1].toFixed(1)} ${cutR[0].toFixed(1)} ${cutR[1].toFixed(1)}`
+          );
+          el.porcelainFlash.setAttribute("opacity", crownLockFlash.toFixed(3));
+        }
+
+        const roots = [
+          { baseX: -20, tipX: -24, z: 3 },
+          { baseX: 20,  tipX: 24,  z: -3 }
+        ].map(r => {
+          const rxBase = r.baseX * cosT + r.z * sinT;
+          const rxTip = r.tipX * cosT + r.z * sinT;
+          const rz = -r.baseX * sinT + r.z * cosT;
+          return {
+            rxBase,
+            rxTip,
+            rz,
+            baseY: 10 - rz * PITCH_SIN * 0.2,
+            tipY: 122 - rz * PITCH_SIN * 0.6,
+            halfW: 16.5 - Math.abs(sinT) * 2.2
+          };
+        }).sort((a, b) => a.rz - b.rz);
+
+        const buildRootPath = r => {
+          const bxL = r.rxBase - r.halfW;
+          const bxR = r.rxBase + r.halfW;
+          const midY = lerp(r.baseY, r.tipY, 0.56);
+          return `M ${bxL.toFixed(1)} ${r.baseY.toFixed(1)} C ${(bxL + 1).toFixed(1)} ${midY.toFixed(1)}, ${(r.rxTip - 6.5).toFixed(1)} ${(r.tipY - 14).toFixed(1)}, ${r.rxTip.toFixed(1)} ${r.tipY.toFixed(1)} C ${(r.rxTip + 6.5).toFixed(1)} ${(r.tipY - 14).toFixed(1)}, ${(bxR - 1).toFixed(1)} ${midY.toFixed(1)}, ${bxR.toFixed(1)} ${r.baseY.toFixed(1)} Z`;
+        };
+
+        el.rootBack.setAttribute("d", buildRootPath(roots[0]));
+        el.rootFront.setAttribute("d", buildRootPath(roots[1]));
+        const rf = roots[1];
+        el.rootSpec.setAttribute(
+          "d",
+          `M ${(rf.rxBase - 5).toFixed(1)} ${(rf.baseY + 14).toFixed(1)} Q ${(lerp(rf.rxBase, rf.rxTip, 0.55) - 3).toFixed(1)} 72 ${(rf.rxTip - 1).toFixed(1)} ${(rf.tipY - 18).toFixed(1)}`
+        );
+
+        if (el.implantFx.getAttribute("opacity") !== "0") {
+          let threadPaths = "";
+          roots.forEach(r => {
+            for (let k = 0; k < 4; k++) {
+              const frac = 0.26 + k * 0.16;
+              const y = lerp(r.baseY, r.tipY, frac);
+              const cx = lerp(r.rxBase, r.rxTip, frac);
+              const w = r.halfW * (1 - frac * 0.68);
+              threadPaths += `M ${(cx - w).toFixed(1)} ${y.toFixed(1)} Q ${cx.toFixed(1)} ${(y + 3.2).toFixed(1)} ${(cx + w).toFixed(1)} ${y.toFixed(1)} `;
+            }
+          });
+          el.implantThreads.setAttribute("d", threadPaths);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         5. SCROLL-SCRUBBED TIMELINE
+         ----------------------------------------------------------------------- */
+      let currentLayoutMode = null;
+      let currentBeatId = null;
+      let targetStep = 0;
+      let smoothStep = 0;
+      let pointerSvgPosition = null;
+      let detachedApplePosition = null;
+
+      function updateLayoutMode() {
+        const mode = window.innerWidth < 768 ? "mobile" : "desktop";
+        if (mode !== currentLayoutMode) {
+          currentLayoutMode = mode;
+          el.svg.setAttribute("viewBox", mode === "mobile" ? "0 0 460 760" : "0 0 1100 680");
+          if (currentBeatId) {
+            const beat = BEATS.find(b => b.id === currentBeatId);
+            if (beat) applyCalloutGeometry(beat, false);
+          }
+        }
+      }
+
+      function applyCalloutGeometry(beat, animateDraw = true) {
+        const isMobile = currentLayoutMode === "mobile";
+        const cfg = isMobile ? beat.mobile : beat.desktop;
+        const vbW = isMobile ? 460 : 1100;
+        const vbH = isMobile ? 760 : 680;
+
+        const lbl = el.calloutLabel;
+        lbl.innerHTML = `<span class="callout-step-tag">${beat.tag}</span>${beat.text}`;
+        lbl.className = `callout-label align-${cfg.align}` + (beat.isIntro ? " is-intro" : "");
+        lbl.style.left = `${((cfg.labelX / vbW) * 100).toFixed(2)}%`;
+        lbl.style.top = `${((cfg.labelY / vbH) * 100).toFixed(2)}%`;
+        lbl.style.transform =
+          cfg.align === "right" ? "translate(-100%, -50%)" :
+          cfg.align === "center" ? "translate(-50%, -50%)" : "translate(0%, -50%)";
+
+        el.arrowShaft.setAttribute("d", cfg.arrow);
+        const len = el.arrowShaft.getTotalLength();
+        const pEnd = el.arrowShaft.getPointAtLength(len);
+        const pPrev = el.arrowShaft.getPointAtLength(Math.max(0, len - 4));
+        const rad = Math.atan2(pEnd.y - pPrev.y, pEnd.x - pPrev.x);
+        const headSize = 9.5;
+        el.arrowHead.setAttribute(
+          "d",
+          `M ${(pEnd.x - headSize * Math.cos(rad - 0.52)).toFixed(1)} ${(pEnd.y - headSize * Math.sin(rad - 0.52)).toFixed(1)} L ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)} L ${(pEnd.x - headSize * Math.cos(rad + 0.52)).toFixed(1)} ${(pEnd.y - headSize * Math.sin(rad + 0.52)).toFixed(1)}`
+        );
+
+        if (animateDraw) {
+          el.arrowGroup.classList.remove("is-visible", "head-visible");
+          el.arrowShaft.style.transition = "none";
+          el.arrowShaft.style.strokeDasharray = `${len}`;
+          el.arrowShaft.style.strokeDashoffset = `${len}`;
+          void el.arrowShaft.getBoundingClientRect();
+
+          el.arrowGroup.classList.add("is-visible");
+          el.arrowShaft.style.transition = "stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+          el.arrowShaft.style.strokeDashoffset = "0";
+          setTimeout(() => {
+            if (currentBeatId === beat.id) el.arrowGroup.classList.add("head-visible");
+          }, 380);
+          requestAnimationFrame(() => lbl.classList.add("is-visible"));
+        } else {
+          el.arrowShaft.style.transition = "none";
+          el.arrowShaft.style.strokeDasharray = `${len}`;
+          el.arrowShaft.style.strokeDashoffset = "0";
+          el.arrowGroup.classList.add("is-visible", "head-visible");
+          lbl.classList.add("is-visible");
+        }
+      }
+
+      function hideCallout() {
+        el.arrowGroup.classList.remove("is-visible", "head-visible");
+        el.calloutLabel.classList.remove("is-visible");
+      }
+
+      function updateColorProgression(whitenMix) {
+        el.crownStop0.setAttribute("stop-color", lerpColor("#F6EFE5", "#FFFFFF", whitenMix));
+        el.crownStop1.setAttribute("stop-color", lerpColor("#E8DDD0", "#F6F9FC", whitenMix));
+        el.crownStop2.setAttribute("stop-color", lerpColor("#D4C4B0", "#DFE8F2", whitenMix));
+        el.crownStop3.setAttribute("stop-color", lerpColor("#C5B1A3", "#CFD8E6", whitenMix));
+        el.occlusalStop1.setAttribute("stop-color", lerpColor("#E8DDD0", "#F4F7FB", whitenMix));
+        el.occlusalStop2.setAttribute("stop-color", lerpColor("#CCBBAE", "#DCE5F0", whitenMix));
+        el.rootF0.setAttribute("stop-color", lerpColor("#EDE4D8", "#FCFCFE", whitenMix));
+        el.rootF1.setAttribute("stop-color", lerpColor("#D5C7B5", "#E9EFF6", whitenMix));
+        el.rootF2.setAttribute("stop-color", lerpColor("#BEAB9B", "#D3DCE8", whitenMix));
+        el.rootB0.setAttribute("stop-color", lerpColor("#DACEBF", "#EEF3F8", whitenMix));
+        el.rootB1.setAttribute("stop-color", lerpColor("#C1B09E", "#D8E1EC", whitenMix));
+        el.rootB2.setAttribute("stop-color", lerpColor("#AA9788", "#C1CDD9", whitenMix));
+      }
+
+      function scrollToStep(stepIdx) {
+        const rect = el.scrollStory.getBoundingClientRect();
+        const scrollable = el.scrollStory.offsetHeight - window.innerHeight;
+        const storyTop = window.scrollY + rect.top;
+        // Target midpoint of each step for clean framing
+        const targetFrac = stepIdx === 10 ? 0.96 : (stepIdx + 0.45) / 11;
+        window.scrollTo({ top: storyTop + scrollable * targetFrac, behavior: "smooth" });
+      }
+
+      el.scrollStory.addEventListener("pointermove", event => {
+        const point = el.svg.createSVGPoint();
+        point.x = event.clientX;
+        point.y = event.clientY;
+        const scenePoint = point.matrixTransform(el.svg.getScreenCTM().inverse());
+        pointerSvgPosition = { x: scenePoint.x, y: scenePoint.y };
+      }, { passive: true });
+
+      function computeTargetStepFromScroll() {
+        const rect = el.scrollStory.getBoundingClientRect();
+        const scrollable = Math.max(1, el.scrollStory.offsetHeight - window.innerHeight);
+        const rawProgress = -rect.top / scrollable;
+        const clamped = clamp01(rawProgress);
+
+        // Header frost & rail visibility
+        el.header.classList.toggle("is-scrolled", window.scrollY > 36);
+        const pastStory = rawProgress > 1.02;
+        el.storyRail.classList.toggle("is-hidden", pastStory);
+        el.bottomFade.style.opacity = clamp01((rawProgress - 0.92) / 0.08).toFixed(2);
+        targetStep = clamped * 11;
+      }
+
+      function animateFrame(timestamp) {
+        updateLayoutMode();
+        computeTargetStepFromScroll();
+
+        // Silky-smooth interpolation of scroll step
+        smoothStep += (targetStep - smoothStep) * 0.14;
+        if (Math.abs(targetStep - smoothStep) < 0.0005) smoothStep = targetStep;
+
+        const liveT = timestamp / 1000;
+        const isMobile = currentLayoutMode === "mobile";
+
+        // Continuous Y-axis rotation + gentle ambient float
+        const theta = 0.35 + liveT * ((Math.PI * 2) / 8.5) + smoothStep * 0.42;
+        const floatY = Math.sin(liveT * 1.65) * 3.5;
+
+        // Ending morph between step 10.0 and 10.65
+        const endMorph = easeInOut(clamp01((smoothStep - 10.0) / 0.65));
+        const baseX = isMobile ? 230 : 550;
+        const baseY = isMobile ? lerp(342, 224, endMorph) : lerp(334, 218, endMorph);
+        const baseScale = isMobile ? lerp(0.86, 0.70, endMorph) : lerp(1.04, 0.76, endMorph);
+
+        el.toothRig.setAttribute(
+          "transform",
+          `translate(${baseX}, ${(baseY + floatY).toFixed(2)}) scale(${baseScale.toFixed(4)})`
+        );
+
+        el.floorShadow.setAttribute("cx", baseX);
+        el.floorShadow.setAttribute("cy", isMobile ? lerp(500, 344, endMorph) : lerp(496, 338, endMorph));
+        el.floorShadow.setAttribute("rx", (lerp(94, 70, endMorph) - floatY * 0.8).toFixed(1));
+        el.floorShadow.setAttribute("opacity", lerp(1, 0.7, endMorph).toFixed(2));
+
+        // Active beat index (0..9) and Ending (10)
+        const activeIdx = Math.min(10, Math.floor(smoothStep));
+        railDots.forEach((d, idx) => d.classList.toggle("is-active", idx === activeIdx));
+
+        if (smoothStep < 10.0) {
+          const beat = BEATS[Math.min(BEATS.length - 1, Math.max(0, activeIdx))];
+          if (beat && beat.id !== currentBeatId) {
+            currentBeatId = beat.id;
+            applyCalloutGeometry(beat, true);
+          }
+        } else if (currentBeatId !== null) {
+          currentBeatId = null;
+          hideCallout();
+        }
+
+        // Scroll-driven cumulative fixes (each step plays 1-by-1 as you scroll)
+        // Step 1 (1.0 -> 2.0): Dental Implants
+        const p1 = easeInOut(clamp01(smoothStep - 1.0));
+        const implantWindow = smoothStep >= 1.0 && smoothStep <= 2.2 ? Math.sin(clamp01((smoothStep - 1.0) / 1.2) * Math.PI) : 0;
+        const tremor = smoothStep < 1.0 ? Math.sin(liveT * 26) * 0.6 * (1 - p1) : 0;
+        el.rootsLayer.setAttribute("opacity", lerp(0.78, 1.0, p1).toFixed(3));
+        el.rootsLayer.setAttribute("transform", `translate(${tremor.toFixed(2)}, 0)`);
+
+        if (implantWindow > 0.01) {
+          el.implantFx.setAttribute("opacity", implantWindow.toFixed(3));
+          const pulseCycle = (liveT * 1.1) % 1;
+          el.implantPulse1.setAttribute("rx", (32 + pulseCycle * 36).toFixed(1));
+          el.implantPulse1.setAttribute("ry", (9 + pulseCycle * 10).toFixed(1));
+          el.implantPulse1.setAttribute("stroke-opacity", (1 - pulseCycle).toFixed(2));
+          const p2c = (pulseCycle + 0.5) % 1;
+          el.implantPulse2.setAttribute("rx", (32 + p2c * 36).toFixed(1));
+          el.implantPulse2.setAttribute("ry", (9 + p2c * 10).toFixed(1));
+          el.implantPulse2.setAttribute("stroke-opacity", (1 - p2c).toFixed(2));
+        } else {
+          el.implantFx.setAttribute("opacity", "0");
+        }
+
+        // Step 2 (2.0 -> 3.0): Teeth Straightening
+        const p2 = easeInOut(clamp01(smoothStep - 2.0));
+        el.tiltGroup.setAttribute("transform", `rotate(${lerp(-11, 0, p2).toFixed(3)})`);
+        const guideAlpha = smoothStep >= 2.0 && smoothStep <= 3.0 ? Math.sin(clamp01(smoothStep - 2.0) * Math.PI) * 0.85 : 0;
+        el.straightenGuides.setAttribute("opacity", guideAlpha.toFixed(3));
+
+        // Step 3 (3.0 -> 4.0): Composite Bonding
+        const p3 = easeInOut(clamp01(smoothStep - 3.0));
+        const chipAmount = 1 - p3;
+        const bondGlow = smoothStep >= 3.05 && smoothStep <= 4.0 ? Math.sin(clamp01((smoothStep - 3.05) / 0.95) * Math.PI) * 0.92 : 0;
+        el.bondingGlow.setAttribute("opacity", bondGlow.toFixed(3));
+
+        // Step 4 (4.0 -> 5.0): Teeth Whitening
+        const p4 = easeInOut(clamp01(smoothStep - 4.0));
+        const p6 = easeInOut(clamp01(smoothStep - 6.0));
+        const whitenMix = clamp01(clamp01(smoothStep / 7) * 0.25 + p4 * 0.55 + p6 * 0.20);
+        updateColorProgression(whitenMix);
+
+        if (smoothStep >= 4.0 && smoothStep <= 5.05) {
+          const wp = clamp01(smoothStep - 4.0);
+          el.whitenWave.setAttribute("y", lerp(75, -135, wp).toFixed(1));
+          el.whitenWave.setAttribute("opacity", (Math.sin(wp * Math.PI) * 0.95).toFixed(3));
+        } else {
+          el.whitenWave.setAttribute("opacity", "0");
+        }
+
+        // Step 5 (5.0 -> 6.0): Same Day Restorations
+        let crownLockFlash = 0;
+        if (smoothStep >= 5.0) {
+          const p5 = easeOutCubic(clamp01((smoothStep - 5.0) / 0.82));
+          const dropOffset = lerp(-46, 0, p5);
+          const capFadeIn = clamp01((smoothStep - 5.0) / 0.22);
+          const blendOut = smoothStep > 6.0 ? 1 - clamp01((smoothStep - 6.0) / 0.6) * 0.65 : 1;
+          el.porcelainGroup.setAttribute("opacity", (capFadeIn * blendOut).toFixed(3));
+          el.porcelainGroup.setAttribute("transform", `translate(0, ${dropOffset.toFixed(2)})`);
+          if (smoothStep >= 5.7 && smoothStep <= 6.2) {
+            crownLockFlash = Math.sin(clamp01((smoothStep - 5.7) / 0.5) * Math.PI);
+          }
+        } else {
+          el.porcelainGroup.setAttribute("opacity", "0");
+        }
+
+        // Step 6 (6.0 -> 7.0): Direct Access Hygiene
+        const fleckFade = 1 - easeInOut(clamp01((smoothStep - 4.0) / 2.6));
+        el.plaqueFlecks.setAttribute("opacity", (0.55 * fleckFade).toFixed(3));
+        if (smoothStep >= 6.0 && smoothStep <= 7.0) {
+          const pp = clamp01(smoothStep - 6.0);
+          el.polishWave.setAttribute("x", lerp(-175, 165, pp).toFixed(1));
+          el.polishWave.setAttribute("opacity", (Math.sin(pp * Math.PI) * 0.92).toFixed(3));
+        } else {
+          el.polishWave.setAttribute("opacity", "0");
+        }
+
+        const sparkleMaster = easeOutCubic(clamp01((smoothStep - 6.35) / 0.65));
+        el.sparklesLayer.setAttribute("opacity", sparkleMaster.toFixed(3));
+        if (sparkleMaster > 0.01) {
+          sparkleNodes.forEach((node, idx) => {
+            const phase = parseFloat(node.dataset.phase);
+            const pulse = 0.55 + 0.45 * Math.sin(liveT * 3.4 + phase);
+            const baseT = sparkleBaseTransforms[idx].replace(/scale\([^)]+\)/, "");
+            node.setAttribute("transform", `${baseT} scale(${(pulse * 1.05).toFixed(3)})`);
+            node.setAttribute("opacity", (0.45 + 0.55 * pulse).toFixed(2));
+          });
+        }
+
+        // Step 7 (7.0 -> 8.0): Nervous Patients / Conscious Sedation
+        const p7 = easeInOut(clamp01((smoothStep - 7.0) / 0.65));
+        const auraHold = smoothStep > 8.0 ? lerp(1.0, 0.52, easeInOut(clamp01((smoothStep - 8.0) / 1.0))) : 1.0;
+        el.sedationAura.setAttribute("opacity", (p7 * auraHold).toFixed(3));
+        el.sedationAura.setAttribute("transform", `scale(${(1 + 0.035 * Math.sin(liveT * 2.2)).toFixed(4)})`);
+
+        // Step 8 (8.0 -> 9.0): Facial Rejuvenation
+        const p8 = easeInOut(clamp01((smoothStep - 8.0) / 0.65));
+        const rejuvOut = smoothStep > 9.0 ? 1 - easeInOut(clamp01((smoothStep - 9.0) / 0.5)) * 0.72 : 1;
+        el.rejuvArcs.setAttribute("opacity", (p8 * rejuvOut).toFixed(3));
+        el.rejuvArcs.setAttribute("transform", `translate(0, ${((1 - p8) * 14 - Math.sin(liveT * 1.8) * 3).toFixed(2)})`);
+
+        renderTooth3D(theta, chipAmount, smoothStep >= 5.0, crownLockFlash);
+
+        const germGlobalX = baseX + 35 * baseScale;
+        const germGlobalY = baseY + floatY - 25 * baseScale;
+        const toothGlobalX = baseX;
+        const toothGlobalY = baseY + floatY - 60 * baseScale;
+
+        if (smoothStep < 9.0) {
+          detachedApplePosition = null;
+        } else if (!detachedApplePosition) {
+          detachedApplePosition = pointerSvgPosition || { x: baseX + (isMobile ? 112 : 145), y: baseY - (isMobile ? 118 : 142) };
+        }
+
+        const appleMode = smoothStep < 9.0;
+        el.scrollStory.classList.toggle("apple-cursor-active", appleMode);
+        const defaultAppleX = baseX + (isMobile ? 112 : 145);
+        const defaultAppleY = baseY + floatY - (isMobile ? 118 : 142);
+        let appleX = appleMode
+          ? (pointerSvgPosition ? pointerSvgPosition.x : defaultAppleX)
+          : lerp(detachedApplePosition.x, toothGlobalX, easeOutCubic(clamp01((smoothStep - 9.0) / 0.34)));
+        let appleY = appleMode
+          ? (pointerSvgPosition ? pointerSvgPosition.y : defaultAppleY)
+          : lerp(detachedApplePosition.y, toothGlobalY, easeOutCubic(clamp01((smoothStep - 9.0) / 0.34)));
+        const appleOpacity = appleMode
+          ? 1
+          : 1 - easeInOut(clamp01((smoothStep - 9.34) / 0.16));
+        el.appleCursor.setAttribute("transform", `translate(${appleX.toFixed(1)}, ${appleY.toFixed(1)}) scale(${isMobile ? 0.62 : 0.78})`);
+        el.appleCursor.setAttribute("opacity", appleOpacity.toFixed(3));
+
+        const brushSweep = easeInOut(clamp01((smoothStep - 9.42) / 0.42));
+        const brushX = germGlobalX + 105 - brushSweep * 180;
+        el.germBrush.setAttribute("transform", `translate(${brushX.toFixed(1)}, ${(germGlobalY + 10).toFixed(1)})`);
+        el.germBrush.setAttribute("opacity", smoothStep >= 9.38
+          ? (1 - easeInOut(clamp01((smoothStep - 9.82) / 0.16))).toFixed(3)
+          : "0");
+
+        // The toothbrush passes over the germ before it shrinks away.
+        const killProgress = easeInOut(clamp01((smoothStep - 9.52) / 0.38));
+        const germFade = 1 - killProgress;
+        el.germ.setAttribute("opacity", germFade.toFixed(3));
+        const germScaleY = Math.max(0.15, 1 - killProgress * 0.85);
+        el.germ.setAttribute("transform", `translate(35, -20) scale(1, ${germScaleY.toFixed(3)}) translate(-35, 20)`);
+
+        const lookX = appleOpacity > 0.05 ? appleX : brushX;
+        const lookY = appleOpacity > 0.05 ? appleY : germGlobalY + 10;
+        const eyeX = Math.max(-2.5, Math.min(2.5, ((lookX - germGlobalX) / 34) * 2.5));
+        const eyeY = Math.max(-2, Math.min(2, ((lookY - germGlobalY) / 34) * 2));
+        el.germPupilLeft.setAttribute("cx", (28 + eyeX).toFixed(2));
+        el.germPupilLeft.setAttribute("cy", (-25 + eyeY).toFixed(2));
+        el.germPupilRight.setAttribute("cx", (44 + eyeX).toFixed(2));
+        el.germPupilRight.setAttribute("cy", (-25 + eyeY).toFixed(2));
+
+        // Ending Reveal visibility (10.0+)
+        const showEnding = smoothStep >= 10.05;
+        el.endingReveal.classList.toggle("is-interactive", showEnding);
+        el.endingHeadline.classList.toggle("is-visible", smoothStep >= 10.05);
+        el.endingSubline.classList.toggle("is-visible", smoothStep >= 10.25);
+        el.endingBrand.classList.toggle("is-visible", smoothStep >= 10.45);
+
+        requestAnimationFrame(animateFrame);
+      }
+
+      /* -----------------------------------------------------------------------
+         6. WEBSITE INTERACTIVITY (MENU, FILTERS, FAQ, REVEALS, FORM)
+         ----------------------------------------------------------------------- */
+      // Mobile drawer toggle
+      el.mobileMenuBtn.addEventListener("click", () => {
+        const open = el.mobileDrawer.classList.toggle("is-open");
+        el.mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      });
+      el.mobileDrawer.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => {
+          el.mobileDrawer.classList.remove("is-open");
+          el.mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Treatment category filters
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const treatmentCards = document.querySelectorAll(".treatment-card");
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const cat = btn.dataset.filter;
+          treatmentCards.forEach(card => {
+            const match = cat === "all" || card.dataset.category === cat;
+            card.classList.toggle("is-hidden", !match);
+          });
+        });
+      });
+
+      // Enlighten FAQ accordion
+      document.querySelectorAll(".faq-item").forEach(item => {
+        const trigger = item.querySelector(".faq-trigger");
+        const answer = item.querySelector(".faq-answer");
+        trigger.addEventListener("click", () => {
+          const isOpen = item.classList.toggle("is-open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+          answer.style.maxHeight = isOpen ? `${answer.scrollHeight + 24}px` : "0px";
+        });
+      });
+
+      // Section scroll-reveal via IntersectionObserver
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach(node => observer.observe(node));
+
+      /* -----------------------------------------------------------------------
+         7. PATIENT STORIES SLIDER (DATA-DRIVEN, SWIPE & AUTO-ADVANCE)
+         Add, edit, or reorder patient reviews right in this array.
+         ----------------------------------------------------------------------- */
+      const TESTIMONIALS = [
+        {
+          author: "Amy Smith",
+          tag: "Returning Patient",
+          quote: "I had not attended a dentist for more than 7 years. My sister recommended me to Leanne—it was the best thing I could have done. Excellent service."
+        },
+        {
+          author: "Boogie · Forth One",
+          tag: "Teeth Whitening",
+          quote: "Thanks to Southside Dental Care for my teeth whitening. I’ve never seen my teeth look so white, and it was such a short, easy process! It’s fantastic!"
+        },
+        {
+          author: "W Martin · Edinburgh",
+          tag: "Practice Care",
+          quote: "I have been delighted since joining the practice. The service and atmosphere are far superior to any other dentist I have been to—every treatment is well explained."
+        },
+        {
+          author: "Laura · Edinburgh",
+          tag: "Family & Rejuvenation",
+          quote: "Leanne has looked after myself and my two daughters’ dentistry for 3 years, and now my facial rejuvenation. She is fast, skilful, gentle and kind."
+        },
+        {
+          author: "Sofie Cooper",
+          tag: "Nervous Patient",
+          quote: "I mentioned that I hate the noise of drills near my teeth so Natalie turned the radio up during the procedure and it helped so much. Little things make visits pleasant."
+        },
+        {
+          author: "Rodger Paulax",
+          tag: "8 Years With Us",
+          quote: "Have used this dentist for around 8 years now and never had any issues. Lucy has been so patient with my daughter. Wouldn’t trust anyone else."
+        },
+        {
+          author: "Cindy Hancock Ciocanel",
+          tag: "Restorative Care",
+          quote: "I had work done on my two front teeth which I broke as a child. Great experience from Natalie and Nicola—they are both fantastic and caring."
+        },
+        {
+          author: "JT",
+          tag: "Enlighten Whitening",
+          quote: "The Enlighten treatment was quick, easy and effective. Any temporary sensitivity was eased right away and within a few hours I had none whatsoever. Well worth it."
+        },
+        {
+          author: "A. MacGregor",
+          tag: "Enlighten Whitening",
+          quote: "Super straightforward and looked after with great professionalism. Pain-free process and amazed with the results—can’t recommend them highly enough."
+        },
+        {
+          author: "Karen",
+          tag: "Enlighten Whitening",
+          quote: "I am delighted with the results and the procedure was so much simpler and more painless than I thought. Love my new teeth!"
+        }
+      ];
+
+      (function initStoriesSlider() {
+        const viewport = document.getElementById("stories-viewport");
+        const track = document.getElementById("stories-track");
+        const dotsWrap = document.getElementById("stories-dots");
+        const prevBtn = document.getElementById("stories-prev");
+        const nextBtn = document.getElementById("stories-next");
+
+        // Render testimonial cards from data
+        track.innerHTML = TESTIMONIALS.map(item => `
+          <article class="quote-card">
+            <div>
+              <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote-text">“${item.quote}”</p>
+            </div>
+            <div class="quote-footer">
+              <span class="quote-author">${item.author}</span>
+              <span class="quote-tag">${item.tag}</span>
+            </div>
+          </article>
+        `).join("");
+
+        let currentIdx = 0;
+        let autoTimer = null;
+        let dragStartX = 0;
+        let dragDelta = 0;
+        let dragging = false;
+
+        function getPerView() {
+          if (window.innerWidth <= 600) return 1;
+          if (window.innerWidth <= 960) return 2;
+          return 3;
+        }
+
+        function getMaxIndex() {
+          return Math.max(0, TESTIMONIALS.length - getPerView());
+        }
+
+        function renderDots() {
+          const maxIdx = getMaxIndex();
+          dotsWrap.innerHTML = "";
+          for (let i = 0; i <= maxIdx; i++) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "stories-dot" + (i === currentIdx ? " is-active" : "");
+            dot.setAttribute("aria-label", `Show testimonials starting at ${i + 1}`);
+            dot.addEventListener("click", () => {
+              goTo(i);
+              restartAuto();
+            });
+            dotsWrap.appendChild(dot);
+          }
+        }
+
+        function updatePosition(extraPx = 0) {
+          const firstCard = track.children[0];
+          if (!firstCard) return;
+          const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 18;
+          const stepPx = firstCard.getBoundingClientRect().width + gap;
+          const offset = -(currentIdx * stepPx) + extraPx;
+          track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+
+          const maxIdx = getMaxIndex();
+          prevBtn.disabled = currentIdx <= 0;
+          nextBtn.disabled = currentIdx >= maxIdx;
+          Array.from(dotsWrap.children).forEach((d, idx) => d.classList.toggle("is-active", idx === currentIdx));
+        }
+
+        function goTo(idx) {
+          const maxIdx = getMaxIndex();
+          currentIdx = Math.max(0, Math.min(maxIdx, idx));
+          updatePosition();
+        }
+
+        function nextSlide() {
+          const maxIdx = getMaxIndex();
+          goTo(currentIdx >= maxIdx ? 0 : currentIdx + 1);
+        }
+
+        function restartAuto() {
+          clearInterval(autoTimer);
+          autoTimer = setInterval(nextSlide, 5500);
+        }
+
+        prevBtn.addEventListener("click", () => { goTo(currentIdx - 1); restartAuto(); });
+        nextBtn.addEventListener("click", () => { nextSlide(); restartAuto(); });
+
+        viewport.addEventListener("keydown", e => {
+          if (e.key === "ArrowLeft") { goTo(currentIdx - 1); restartAuto(); }
+          if (e.key === "ArrowRight") { nextSlide(); restartAuto(); }
+        });
+
+        // Pointer drag / touch swipe (respects vertical page scroll on touchscreens)
+        let dragStartY = 0;
+        let axisLocked = null; // "x" | "y" | null
+
+        viewport.addEventListener("pointerdown", e => {
+          dragging = true;
+          axisLocked = null;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          dragDelta = 0;
+          clearInterval(autoTimer);
+        });
+
+        viewport.addEventListener("pointermove", e => {
+          if (!dragging) return;
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (!axisLocked) {
+            if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            axisLocked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+            if (axisLocked === "x") {
+              track.classList.add("no-transition");
+              viewport.classList.add("is-dragging");
+            } else {
+              dragging = false;
+              restartAuto();
+              return;
+            }
+          }
+          dragDelta = dx;
+          updatePosition(dragDelta);
+        });
+
+        function endDrag() {
+          if (!dragging) return;
+          dragging = false;
+          track.classList.remove("no-transition");
+          viewport.classList.remove("is-dragging");
+          if (dragDelta < -50) goTo(currentIdx + 1);
+          else if (dragDelta > 50) goTo(currentIdx - 1);
+          else updatePosition(0);
+          restartAuto();
+        }
+
+        viewport.addEventListener("pointerup", endDrag);
+        viewport.addEventListener("pointercancel", endDrag);
+        viewport.addEventListener("mouseleave", e => {
+          if (dragging) endDrag();
+          else restartAuto();
+        });
+        viewport.addEventListener("mouseenter", () => clearInterval(autoTimer));
+
+        window.addEventListener("resize", () => {
+          const maxIdx = getMaxIndex();
+          if (currentIdx > maxIdx) currentIdx = maxIdx;
+          renderDots();
+          updatePosition();
+        }, { passive: true });
+
+        renderDots();
+        updatePosition();
+        restartAuto();
+      })();
+
+      // Contact form friendly validation & feedback
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+      const messageTab = document.getElementById("message-tab");
+      const referralTab = document.getElementById("referral-tab");
+      const messagePanel = document.getElementById("message-panel");
+      const referralPanel = document.getElementById("referral-panel");
+      const contactSubmit = document.getElementById("contact-submit");
+
+      function selectContactTab(isReferral) {
+        messageTab.setAttribute("aria-selected", String(!isReferral));
+        referralTab.setAttribute("aria-selected", String(isReferral));
+        messagePanel.hidden = isReferral;
+        referralPanel.hidden = !isReferral;
+        contactSubmit.textContent = isReferral ? "Send Referral" : "Send Message";
+        formStatus.classList.remove("is-visible");
+      }
+
+      messageTab.addEventListener("click", () => selectContactTab(false));
+      referralTab.addEventListener("click", () => selectContactTab(true));
+
+      contactForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const isReferral = referralTab.getAttribute("aria-selected") === "true";
+        let errorMessage = "";
+        let thanksName = "";
+
+        if (isReferral) {
+          const patientName = document.getElementById("r-patient-name").value.trim();
+          const postcode = document.getElementById("r-postcode").value.trim();
+          const dentistEmailField = document.getElementById("r-dentist-email");
+          const patientEmailField = document.getElementById("r-patient-email");
+          const clinicalInfo = document.getElementById("r-clinical-info").value.trim();
+          const hasService = referralPanel.querySelector('input[name="service_required"]:checked');
+          const hasTreatmentType = referralPanel.querySelector('input[name="treatment_type"]:checked');
+          const terms = document.getElementById("r-terms").checked;
+
+          if (!patientName || !postcode || !dentistEmailField.value.trim() || !dentistEmailField.checkValidity() || !patientEmailField.checkValidity() || !clinicalInfo || !hasService || !hasTreatmentType) {
+            errorMessage = "Please complete all required referral fields, including a valid dentist email, treatment type and at least one service.";
+          } else if (!terms) {
+            errorMessage = "Please agree to the terms and conditions before sending the referral.";
+          }
+          thanksName = patientName;
+        } else {
+          const name = document.getElementById("f-name").value.trim();
+          const emailField = document.getElementById("f-email");
+          const consent = document.getElementById("f-consent").checked;
+
+          if (!name || !emailField.value.trim() || !emailField.checkValidity()) {
+            errorMessage = "Please enter your full name and a valid email address.";
+          } else if (!consent) {
+            errorMessage = "Please confirm agreement with our privacy policy before sending.";
+          }
+          thanksName = name;
+        }
+
+        if (errorMessage) {
+          formStatus.style.background = "#FFF0F2";
+          formStatus.style.color = "#8F1D3A";
+          formStatus.textContent = errorMessage;
+          formStatus.classList.add("is-visible");
+          return;
+        }
+        formStatus.style.background = "#EFFBF5";
+        formStatus.style.color = "#165B3A";
+        formStatus.textContent = `Thank you, ${thanksName}. Your ${isReferral ? "referral" : "message"} is ready—for immediate assistance, call reception on 0131 667 5656 or email reception@southsidedental.co.uk.`;
+        formStatus.classList.add("is-visible");
+        contactForm.reset();
+      });
+
+      document.querySelectorAll(".comparison-slider").forEach(slider => {
+        const image = slider.closest(".comparison-card").querySelector(".comparison-image");
+        const updateComparison = () => image.style.setProperty("--comparison-position", `${slider.value}%`);
+        slider.addEventListener("input", updateComparison);
+        updateComparison();
+      });
+
+      const whyVideoModal = document.getElementById("why-video-modal");
+      const whyVideo = document.getElementById("why-video");
+      document.getElementById("why-video-open").addEventListener("click", () => {
+        whyVideoModal.showModal();
+        whyVideo.play().catch(error => console.error("Unable to play the practice video.", error));
+      });
+      document.getElementById("why-video-close").addEventListener("click", () => whyVideoModal.close());
+      whyVideoModal.addEventListener("close", () => {
+        whyVideo.pause();
+        whyVideo.currentTime = 0;
+      });
+
+      document.getElementById("year-now").textContent = String(new Date().getFullYear());
+      window.addEventListener("resize", updateLayoutMode, { passive: true });
+      updateLayoutMode();
+      requestAnimationFrame(animateFrame);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Germ Chomp</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{margin:0;background:#1b1330;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+body{display:flex;justify-content:center;min-height:100vh}
+#wrap{position:relative;width:100%;max-width:600px;touch-action:manipulation}
+canvas#c{display:block;width:100%;height:auto;background:#3a2a66;cursor:crosshair;touch-action:none;user-select:none}
+#hud{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 12px;pointer-events:none;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#bar{flex:1;margin:0 12px;height:14px;background:rgba(0,0,0,.4);border-radius:8px;overflow:hidden}
+#fill{height:100%;width:100%;background:linear-gradient(90deg,#ff5d5d,#ffb347);transition:width .15s}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;gap:10px;background:rgba(20,12,40,.88);text-align:center;padding:20px}
+.ov.hide{display:none}
+h1{margin:0;font-size:2.4rem}
+p{margin:0;opacity:.85;max-width:380px;line-height:1.4}
+.big{font-size:3.2rem;font-weight:900;color:#ffd35c}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:#ffd35c;color:#2a1a00}
+button.alt{background:#5f4aa8;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#card{width:min(36%,180px);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#msg{min-height:1.2em;font-size:.9rem}
+.promo{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.brand-credit{font-size:.8rem;font-weight:800;letter-spacing:.08em}
+.brand-mark{display:block;width:min(70vw,220px);height:auto}
+.link-button{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:12px;background:#5f4aa8;color:#fff;font:inherit;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="600" height="640"></canvas>
+  <div id="hud"><span>🦠 <span id="sc">0</span></span><div id="bar"><div id="fill"></div></div><span>🍎</span></div>
+  <div id="start" class="ov">
+    <h1>🍎 Germ Chomp</h1>
+    <p class="brand-credit">by SOUTHSIDE DENTAL CARE</p>
+    <img class="brand-mark" src="images/home/sidelogo.png" alt="Southside Dental Care">
+    <p>The teeth are munching an apple, but germs want it too! Every germ that lands takes a bite. Tap germs to zap them before the apple is gone.</p>
+    <div class="row"><button id="go">Play</button><a class="link-button" href="index.html">Home</a></div>
+  </div>
+  <div id="over" class="ov hide">
+    <h1>Apple eaten!</h1>
+    <div class="big"><span id="fs">0</span> germs</div>
+    <p id="best"></p>
+    <img id="card" alt="Your score card">
+    <div class="row">
+      <button id="share">Share</button>
+      <button id="dl" class="alt">Download pic</button>
+      <button id="again" class="alt">Play again</button>
+    </div>
+    <div class="promo"><b>🦷 Need a dentist? Meet Us!</b><a class="link-button" href="index.html">Meet Us</a></div>
+    <p id="msg"></p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('c'),ctx=cv.getContext('2d'),W=600,H=640,AX=300,AY=330,AR=100;
+const ap=document.createElement('canvas');ap.width=ap.height=260;const actx=ap.getContext('2d');
+let chew=0,state='ready',germs=[],parts=[],score=0,hp=100,time=0,spawnT=0,last=0,cardBlob=null,downloads=null;
+
+function drawApple(){
+  actx.globalCompositeOperation='source-over';actx.clearRect(0,0,260,260);
+  const g=actx.createRadialGradient(100,100,10,130,130,110);
+  g.addColorStop(0,'#ff6b5e');g.addColorStop(1,'#c4161c');
+  actx.fillStyle=g;actx.beginPath();actx.arc(130,135,AR,0,7);actx.fill();
+  actx.fillStyle='rgba(255,255,255,.35)';actx.beginPath();actx.ellipse(90,90,14,26,.6,0,7);actx.fill();
+  actx.strokeStyle='#5a3a1a';actx.lineWidth=7;actx.lineCap='round';
+  actx.beginPath();actx.moveTo(130,40);actx.quadraticCurveTo(132,22,145,12);actx.stroke();
+  actx.fillStyle='#4caf50';actx.beginPath();actx.ellipse(160,26,24,10,-.5,0,7);actx.fill();
+}
+function carve(x,y){
+  actx.globalCompositeOperation='destination-out';
+  const ox=x-(AX-130),oy=y-(AY-130);
+  for(let i=0;i<3;i++){actx.beginPath();actx.arc(ox+(Math.random()-.5)*14,oy+(Math.random()-.5)*14,11+Math.random()*7,0,7);actx.fill();}
+}
+function reset(){
+  germs=[];parts=[];score=0;hp=100;time=0;spawnT=0;drawApple();$('sc').textContent=0;$('fill').style.width='100%';
+}
+function spawn(){
+  const x=56+Math.floor(Math.random()*7)*80,y=Math.random()<.5?150+45*chew:510-45*chew;
+  const a=Math.atan2(y-AY,x-AX),d=Math.hypot(x-AX,y-AY);
+  const sp=.85+Math.random()*.3;
+  germs.push({x,y,r:22,sp,att:false,dist:d,ang:a,bt:0,ph:Math.random()*6});
+}
+function burst(x,y){for(let i=0;i<10;i++){const a=Math.random()*6.28,s=60+Math.random()*120;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5});}}
+
+function update(dt){
+  time+=dt;spawnT-=dt;
+  if(spawnT<=0){const n=Math.min(5,1+Math.floor(time/15));for(let i=0;i<n;i++)spawn();spawnT=Math.max(.8,1.6-time*.015);}
+  for(const g of germs){
+    g.ph+=dt*8;
+    if(!g.att){
+      g.dist-=(45+Math.min(time*3,260))*g.sp*dt;g.x=AX+Math.cos(g.ang)*g.dist;g.y=AY+Math.sin(g.ang)*g.dist;
+      if(g.dist<=AR+6){g.att=true;g.dist=AR-2;}
+    }else{
+      g.bt+=dt;
+      if(g.bt>=1){g.bt=0;hp-=3.5;g.dist=Math.max(8,g.dist-7);carve(AX+Math.cos(g.ang)*g.dist,AY+Math.sin(g.ang)*g.dist);}
+      g.x=AX+Math.cos(g.ang)*g.dist;g.y=AY+Math.sin(g.ang)*g.dist;
+    }
+  }
+  parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;});parts=parts.filter(p=>p.l>0);
+  $('fill').style.width=Math.max(0,hp)+'%';
+  if(hp<=0)gameOver();
+}
+function tooth(x,y0,w,tip,up){
+  ctx.fillStyle='#ecdf9c';ctx.strokeStyle='#b3a363';ctx.lineWidth=2;ctx.beginPath();
+  if(up){ctx.moveTo(x,y0);ctx.lineTo(x,tip-16);ctx.quadraticCurveTo(x,tip,x+16,tip);ctx.lineTo(x+w-16,tip);ctx.quadraticCurveTo(x+w,tip,x+w,tip-16);ctx.lineTo(x+w,y0);}
+  else{ctx.moveTo(x,y0);ctx.lineTo(x,tip+16);ctx.quadraticCurveTo(x,tip,x+16,tip);ctx.lineTo(x+w-16,tip);ctx.quadraticCurveTo(x+w,tip,x+w,tip+16);ctx.lineTo(x+w,y0);}
+  ctx.closePath();ctx.fill();ctx.stroke();
+  for(let k=0;k<5;k++){const px=x+10+((x*7+k*37)%52),f=.3+((x*3+k*29)%55)/100,py=y0+(tip-y0)*f;ctx.fillStyle=k%2?'rgba(110,70,15,.55)':'rgba(90,120,20,.45)';ctx.beginPath();ctx.ellipse(px,py,4+k%3*2,3+k%2*2,k,0,7);ctx.fill();}
+}
+function drawGerm(g){
+  ctx.save();ctx.translate(g.x,g.y);const s=1+Math.sin(g.ph)*.06;ctx.scale(s,s);
+  ctx.fillStyle='#7ed321';ctx.strokeStyle='#4c9a0d';ctx.lineWidth=3;
+  for(let i=0;i<10;i++){const a=i*Math.PI/5;ctx.beginPath();ctx.moveTo(Math.cos(a)*g.r,Math.sin(a)*g.r);ctx.lineTo(Math.cos(a)*(g.r+9),Math.sin(a)*(g.r+9));ctx.stroke();ctx.beginPath();ctx.arc(Math.cos(a)*(g.r+10),Math.sin(a)*(g.r+10),3.5,0,7);ctx.fill();}
+  ctx.beginPath();ctx.arc(0,0,g.r,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-8,-5,6,0,7);ctx.arc(8,-5,6,0,7);ctx.fill();
+  ctx.fillStyle='#222';ctx.beginPath();ctx.arc(-7,-4,3,0,7);ctx.arc(7,-4,3,0,7);ctx.fill();
+  ctx.strokeStyle='#222';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-14,-14);ctx.lineTo(-3,-9);ctx.moveTo(14,-14);ctx.lineTo(3,-9);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,10,6,Math.PI,0);ctx.stroke();
+  ctx.restore();
+}
+function draw(t){
+  ctx.clearRect(0,0,W,H);
+  ctx.drawImage(ap,AX-130,AY-130);
+  const c=(1+Math.sin(t*5))/2;chew=c;
+  ctx.save();ctx.translate(0,45*c);ctx.fillStyle='#e8506a';ctx.fillRect(0,-60,W,170);ctx.fillStyle='#b83a52';ctx.fillRect(0,96,W,14);
+  for(let i=0;i<7;i++)tooth(20+i*80,100,72,185,true);ctx.restore();
+  ctx.save();ctx.translate(0,-45*c);ctx.fillStyle='#e8506a';ctx.fillRect(0,H-110,W,170);ctx.fillStyle='#b83a52';ctx.fillRect(0,H-110,W,14);
+  for(let i=0;i<7;i++)tooth(20+i*80,H-100,72,475,false);ctx.restore();
+  germs.forEach(drawGerm);
+  ctx.fillStyle='#b6ff4d';parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.l*2);ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill();});ctx.globalAlpha=1;
+}
+function loop(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(state==='play')update(dt);
+  draw(ts/1000);requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+cv.addEventListener('pointerdown',e=>{
+  if(state!=='play')return;
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+  for(let i=germs.length-1;i>=0;i--){const g=germs[i];
+    if(Math.hypot(g.x-x,g.y-y)<g.r+14){germs.splice(i,1);score++;$('sc').textContent=score;burst(g.x,g.y);break;}}
+});
+
+function start(){reset();state='play';$('start').classList.add('hide');$('over').classList.add('hide');$('msg').textContent='';}
+$('go').onclick=start;$('again').onclick=start;
+
+function makeCard(){
+  const c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,800,800);g.addColorStop(0,'#3a2a66');g.addColorStop(1,'#1b1330');
+  x.fillStyle=g;x.fillRect(0,0,800,800);
+  x.textAlign='center';x.fillStyle='#fff';x.font='800 64px system-ui,sans-serif';x.fillText('🍎 Germ Chomp',400,100);
+  x.drawImage(ap,400-195,170,390,390);
+  x.font='900 150px system-ui,sans-serif';x.fillStyle='#ffd35c';x.fillText(score,400,700);
+  x.font='700 40px system-ui,sans-serif';x.fillStyle='#fff';x.fillText('germs zapped before the apple was eaten',400,755);
+  x.font='60px serif';x.fillText('🦠',120,230);x.fillText('🦠',690,330);x.fillText('🦠',100,520);
+  return c;
+}
+function gameOver(){
+  state='over';germs=[];
+  let best=0;try{best=+localStorage.getItem('gc-best')||0;if(score>best){best=score;localStorage.setItem('gc-best',best);}}catch(e){best=Math.max(best,score);}
+  $('fs').textContent=score;$('best').textContent=score>=best&&score>0?'New personal best! 🎉':'Best: '+best;
+  const c=makeCard();$('card').src=c.toDataURL('image/png');
+  c.toBlob(b=>{cardBlob=b;},'image/png');
+  $('over').classList.remove('hide');
+}
+async function save(){
+  const msg=$('msg');
+  try{
+    if(downloads){await downloads.save({filename:'germ-chomp-score.png',data:cardBlob});msg.textContent='Saved!';}
+    else{const a=document.createElement('a');a.href=$('card').src;a.download='germ-chomp-score.png';a.click();msg.textContent='If nothing downloaded, press and hold the picture to save it.';}
+  }catch(e){msg.textContent=e&&e.code==='declined'?'Download cancelled.':'Press and hold the picture to save it.';}
+}
+$('dl').onclick=save;
+$('share').onclick=async()=>{
+  const text='I zapped '+score+' germs in Germ Chomp before they ate the whole apple! 🦠🍎 Can you beat me?';
+  try{
+    if(cardBlob&&navigator.canShare){
+      const f=new File([cardBlob],'germ-chomp-score.png',{type:'image/png'});
+      if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return;}
+    }
+    if(navigator.share){await navigator.share({text});return;}
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text);$('msg').textContent='Score text copied. Paste it anywhere, and download the pic to attach.';}
+  catch(e){$('msg').textContent='Sharing isn’t available here. Download the pic and share it yourself.';}
+};
+try{(async()=>{if(window.claude&&claude.use)downloads=await claude.use('downloads');})().catch(()=>{});}catch(e){}
+drawApple();
+</script>
+</body>
+</html>
